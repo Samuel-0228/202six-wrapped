@@ -25,11 +25,25 @@ pub fn serve_once(port: u16) needs { std.sys.Net, std.sys.Stdio } fails { std.sy
     std.sys.Net.send(client, http_html_response(html))?
 }
 
-pub fn main() -> u8 needs { std.sys.Fs, std.sys.Stdio, std.sys.Env, std.sys.Net } {
+pub fn main() -> u8 needs { std.sys.Fs, std.sys.Stdio, std.sys.Env, std.sys.Net, std.sys.Process } {
     try {
         let args = std.os.args()
         if args.len() > 0 && args[0] == "--serve" {
             serve_once(8080)?
+            return 0
+        }
+        if args.len() > 1 && args[0] == "--search" {
+            let hits = search_channels(args[1])
+            for c in hits {
+                std.sys.Stdio.write_out("@${c.handle} - ${c.title}\n")?
+            }
+            return 0
+        }
+        if args.len() > 1 && args[0] == "--crawl" {
+            let body = fetch_channel_html(args[1])?
+            let title = extract_channel_title(body)
+            let fwds = extract_forwards(body)
+            std.sys.Stdio.write_out("@${args[1]} (${title}) -> ${fwds.len()} forwards\n")?
             return 0
         }
         build_dist()?
@@ -37,6 +51,7 @@ pub fn main() -> u8 needs { std.sys.Fs, std.sys.Stdio, std.sys.Env, std.sys.Net 
         0
     } catch {
         std.sys.IoError { .. } => 1,
+        std.sys.Nonzero { .. } => 1,
     }
 }
 

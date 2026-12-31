@@ -1,0 +1,48 @@
+namespace habesha_2019
+
+/// Fetch a public Telegram channel preview page (`https://t.me/s/<handle>`) using curl.
+pub fn fetch_channel_html(handle: str) -> str needs { std.sys.Process } fails { std.sys.IoError, std.sys.Nonzero } {
+    let out = std.sys.Process.run(std.sys.command("curl -fsSL https://t.me/s/$handle"))?
+    out.stdout
+}
+
+/// Extract the channel title from a `t.me/s/` HTML document.
+pub fn extract_channel_title(body: str) -> str {
+    let marker = "tgme_channel_info_header_title\"><span"
+    let start = body.find(marker) catch { NotFound => return "" }
+    let gt = body.find_from(">", start + marker.len()) catch { NotFound => return "" }
+    let end = body.find_from("</span>", gt + 1) catch { NotFound => return "" }
+    body[(gt + 1)..end].trim()
+}
+
+/// Extract forwarded `https://t.me/<handle>` targets from a channel HTML page.
+pub fn extract_forwards(body: str) -> Vec<str> {
+    let found: Vec<str> = []
+    let marker = "tgme_widget_message_forwarded_from_name\" href=\"https://t.me/"
+    loop (pos: u64 = 0) {
+        let hit = body.find_from(marker, pos) catch { NotFound => break }
+        let start = hit + marker.len()
+        let slash = body.find_from("/", start) catch { NotFound => break }
+        let quote = body.find_from("\"", start) catch { NotFound => break }
+        let end = if slash < quote { slash } else { quote }
+        let handle = body[start..end].clone()
+        if !handle.is_empty() && !found.contains(handle) {
+            found.push(handle)
+        }
+        continue(end + 1)
+    }
+    found
+}
+
+test "extract_channel_title parses header" {
+    let sample = "<div class=\"tgme_channel_info_header_title\"><span dir=\"auto\">Built Savvy</span></div>"
+    assert extract_channel_title(sample) == "Built Savvy"
+}
+
+test "extract_forwards finds unique handles" {
+    let sample = "<a class=\"tgme_widget_message_forwarded_from_name\" href=\"https://t.me/sambeecoding/12\">x</a><a class=\"tgme_widget_message_forwarded_from_name\" href=\"https://t.me/Robi_makes_stuff/5\">y</a><a class=\"tgme_widget_message_forwarded_from_name\" href=\"https://t.me/sambeecoding/99\">z</a>"
+    let fwds = extract_forwards(sample)
+    assert fwds.len() == 2
+    assert fwds[0] == "sambeecoding"
+    assert fwds[1] == "Robi_makes_stuff"
+}
