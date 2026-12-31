@@ -1,0 +1,5 @@
+Package {
+    name: "habesha_2019"
+    version: "0.1.0"
+    entry: "habesha_2019.main"
+}

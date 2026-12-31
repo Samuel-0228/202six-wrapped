@@ -1,0 +1,97 @@
+namespace habesha_2019
+
+pub struct EthiopianDate {
+    pub year: i64
+    pub month: i64
+    pub day: i64
+    pub month_name: str
+    pub month_geez: str
+}
+
+/// Julian Day Number for a Gregorian date (proleptic Gregorian calendar).
+pub fn gregorian_to_jdn(year: i64, month: i64, day: i64) -> i64 {
+    let a = (14 - month) / 12
+    let y = year + 4800 - a
+    let m = month + 12 * a - 3
+    day + (153 * m + 2) / 5 + 365 * y + y / 4 - y / 100 + y / 400 - 32045
+}
+
+/// Convert a Gregorian date to the Ethiopian (Ge'ez) calendar.
+/// Epoch of the Ethiopian calendar: JDN 1724220 (August 29, 8 CE Julian = Meskerem 1, 1 E.C.).
+pub fn to_ethiopian(year: i64, month: i64, day: i64) -> EthiopianDate {
+    let jdn = gregorian_to_jdn(year, month, day)
+    let r = (jdn - 1723856) % 1461
+    let n = (r % 365) + 365 * (r / 1460)
+    let eth_year = 4 * ((jdn - 1723856) / 1461) + r / 365 - r / 1460
+    let eth_month = (n / 30) + 1
+    let eth_day = (n % 30) + 1
+    EthiopianDate {
+        year: eth_year,
+        month: eth_month,
+        day: eth_day,
+        month_name: ethiopian_month_name(eth_month),
+        month_geez: ethiopian_month_geez(eth_month),
+    }
+}
+
+pub fn ethiopian_month_name(month: i64) -> str {
+    match month {
+        1 => "Meskerem",
+        2 => "Tikimt",
+        3 => "Hidar",
+        4 => "Tahsas",
+        5 => "Tir",
+        6 => "Yekatit",
+        7 => "Megabit",
+        8 => "Miazia",
+        9 => "Ginbot",
+        10 => "Sene",
+        11 => "Hamle",
+        12 => "Nehase",
+        13 => "Pagume",
+        _ => "Unknown",
+    }
+}
+
+pub fn ethiopian_month_geez(month: i64) -> str {
+    match month {
+        1 => "መስከረም",
+        2 => "ጥቅምት",
+        3 => "ኅዳር",
+        4 => "ታኅሣሥ",
+        5 => "ጥር",
+        6 => "የካቲት",
+        7 => "መጋቢት",
+        8 => "ሚያዝያ",
+        9 => "ግንቦት",
+        10 => "ሰኔ",
+        11 => "ሐምሌ",
+        12 => "ነሐሴ",
+        13 => "ጰጉሜ",
+        _ => "",
+    }
+}
+
+test "dec 31 2026 is tahsas 22 2019" {
+    let d = to_ethiopian(2026, 12, 31)
+    assert d.year == 2019
+    assert d.month == 4
+    assert d.day == 22
+    assert d.month_name == "Tahsas"
+}
+
+test "jan 1 2027 is tahsas 23 2019" {
+    let d = to_ethiopian(2027, 1, 1)
+    assert d.year == 2019
+    assert d.month == 4
+    assert d.day == 23
+    assert d.month_name == "Tahsas"
+}
+
+test "sep 11 2026 is meskerem 1 2019" {
+    let d = to_ethiopian(2026, 9, 11)
+    assert d.year == 2019
+    assert d.month == 1
+    assert d.day == 1
+    assert d.month_name == "Meskerem"
+}

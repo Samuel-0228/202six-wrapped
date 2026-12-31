@@ -1,0 +1,482 @@
+namespace habesha_2019
+
+/// Render the full animated HTML document for the Habesha 2019-in-2027-eve page.
+pub fn render_site_html(today: EthiopianDate) -> str {
+    let eth_date_str = "${today.month_name} ${today.day}, ${today.year} E.C."
+    let eth_geez_str = "${today.month_geez} ${today.day}፣ ፳፻፲፱ ዓ.ም."
+
+    """
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 Tomorrow, Still 2019 — Habesha Time</title>
+  <meta name="description" content="Built in Blood. Tomorrow is 2027 in the Gregorian calendar, but for Habesha it is still Tahsas 2019 E.C." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+Ethiopic:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-buna: #0E0C0A;
+      --surface-clay: #181411;
+      --surface-edge: #2B231D;
+      --ink-parchment: #F4ECD8;
+      --ink-muted: #A89B87;
+      --gold-axum: #D4A23E;
+      --red-berbere: #B83B28;
+      --green-moss: #2F6F4E;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg-buna);
+      color: var(--ink-parchment);
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Ethiopic', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Subtle animated tibeb woven top & bottom border */
+    .tibeb-bar {
+      height: 6px;
+      width: 100%;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--green-moss) 0px, var(--green-moss) 18px,
+        var(--gold-axum) 18px, var(--gold-axum) 36px,
+        var(--red-berbere) 36px, var(--red-berbere) 54px,
+        var(--bg-buna) 54px, var(--bg-buna) 60px
+      );
+      background-size: 120px 6px;
+      animation: tibeb-weave 14s linear infinite;
+    }
+
+    @keyframes tibeb-weave {
+      from { background-position: 0 0; }
+      to { background-position: 120px 0; }
+    }
+
+    .stage {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 40px 24px 56px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    @media (min-width: 860px) {
+      .stage {
+        min-height: calc(100vh - 12px);
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 48px;
+        padding: 48px 32px;
+      }
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-axum);
+      border: 1px solid var(--surface-edge);
+      background: var(--surface-clay);
+      padding: 7px 14px;
+      border-radius: 4px;
+      margin-bottom: 22px;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold-axum);
+      animation: pulse-gold 2.2s ease-in-out infinite;
+    }
+
+    @keyframes pulse-gold {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.75); }
+    }
+
+    h1 {
+      font-family: 'Fraunces', 'Noto Sans Ethiopic', serif;
+      font-size: clamp(2.4rem, 5vw, 4.1rem);
+      line-height: 1.04;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 18px;
+    }
+
+    .strike-2027 {
+      color: var(--red-berbere);
+      text-decoration: line-through;
+      text-decoration-thickness: 3px;
+    }
+
+    .year-2019 {
+      color: var(--gold-axum);
+      display: inline-block;
+      animation: float-year 4s ease-in-out infinite;
+    }
+
+    @keyframes float-year {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .lead {
+      font-size: 1.06rem;
+      line-height: 1.65;
+      color: var(--ink-muted);
+      max-width: 52ch;
+      margin-bottom: 28px;
+    }
+
+    .ledger {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 520px) {
+      .ledger { grid-template-columns: 1fr; }
+    }
+
+    .ledger-panel {
+      background: var(--surface-clay);
+      border: 1px solid var(--surface-edge);
+      padding: 18px 20px;
+      border-radius: 6px;
+      transition: border-color 220ms ease, transform 220ms ease;
+    }
+
+    .ledger-panel.active {
+      border-color: var(--gold-axum);
+      transform: translateY(-2px);
+    }
+
+    .ledger-panel.world-urgent {
+      border-color: var(--red-berbere);
+    }
+
+    .panel-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 8px;
+    }
+
+    .panel-year {
+      font-family: 'Fraunces', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .panel-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .geez-sub {
+      font-family: 'Noto Sans Ethiopic', sans-serif;
+      font-size: 14px;
+      color: var(--gold-axum);
+      margin-top: 6px;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .btn-toggle {
+      appearance: none;
+      cursor: pointer;
+      background: var(--gold-axum);
+      color: var(--bg-buna);
+      border: none;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 12px 18px;
+      border-radius: 4px;
+      transition: transform 150ms ease, filter 150ms ease;
+    }
+
+    .btn-toggle:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .btn-toggle:active {
+      transform: translateY(0);
+    }
+
+    .countdown-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      color: var(--ink-parchment);
+      background: var(--surface-clay);
+      border: 1px solid var(--surface-edge);
+      padding: 11px 16px;
+      border-radius: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Signature Element: 13-Month Ethiopian Calendar Astrolabe */
+    .astrolabe-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .astrolabe-svg {
+      width: 100%;
+      max-width: 390px;
+      height: auto;
+      overflow: visible;
+    }
+
+    .ring-slow {
+      transform-origin: 200px 200px;
+      animation: spin-cw 64s linear infinite;
+    }
+
+    .ring-counter {
+      transform-origin: 200px 200px;
+      animation: spin-ccw 42s linear infinite;
+    }
+
+    @keyframes spin-cw {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes spin-ccw {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
+    .mode-note {
+      margin-top: 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+
+    .built-in-blood {
+      margin-top: 26px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--ink-muted);
+      opacity: 0.85;
+    }
+
+    .built-in-blood strong {
+      color: var(--ink-parchment);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .tibeb-bar, .pulse-dot, .year-2019, .ring-slow, .ring-counter {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="tibeb-bar" aria-hidden="true"></div>
+
+  <main class="stage">
+    <section>
+      <div class="kicker">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span>Built in Blood 0.0.28 · 13 Months of Sunshine</span>
+      </div>
+
+      <h1 id="headline">
+        Tomorrow is <span class="strike-2027">2027</span>.<br />
+        We are still in <span class="year-2019">2019</span>.
+      </h1>
+
+      <p class="lead" id="story">
+        While the rest of the world counts down the final hours of 2026,
+        the Habesha calendar sits calmly in <strong>$eth_date_str</strong> —
+        nearly eight years behind, unbothered, with a 13th month still in reserve.
+      </p>
+
+      <div class="ledger">
+        <div class="ledger-panel world-urgent" id="card-gregorian">
+          <div class="panel-label">Gregorian · Rest of World</div>
+          <div class="panel-year" id="greg-year">2026 → 2027</div>
+          <div class="panel-sub" id="greg-date">Dec 31, 2026</div>
+        </div>
+
+        <div class="ledger-panel active" id="card-habesha">
+          <div class="panel-label">Ethiopian · Ge'ez Calendar</div>
+          <div class="panel-year" style="color: var(--gold-axum);">2019 E.C.</div>
+          <div class="panel-sub" id="eth-date">$eth_date_str</div>
+          <div class="geez-sub">$eth_geez_str</div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="btn-toggle" id="perspective-btn" type="button">
+          Switch to Habesha Mode
+        </button>
+        <div class="countdown-pill" id="countdown" aria-live="polite">
+          2027 in --:--:--
+        </div>
+      </div>
+
+      <p class="built-in-blood">
+        Compiled &amp; rendered by <strong>habesha_2019.blood</strong> · Served on Cloudflare Workers
+      </p>
+    </section>
+
+    <aside class="astrolabe-wrap" aria-label="13-month Ethiopian calendar wheel">
+      <svg class="astrolabe-svg" viewBox="0 0 400 400" role="img" aria-labelledby="wheel-title">
+        <title id="wheel-title">13-Month Ethiopian Calendar Wheel showing 2019 E.C.</title>
+
+        <!-- Outer 13-month ring -->
+        <g class="ring-slow" id="month-ring">
+          <circle cx="200" cy="200" r="172" fill="none" stroke="#2B231D" stroke-width="1.5" stroke-dasharray="6 6" />
+          <circle cx="200" cy="200" r="144" fill="none" stroke="#D4A23E" stroke-opacity="0.35" stroke-width="1" />
+        </g>
+
+        <!-- Counter-rotating inner geometric cross (Meskel / Axumite motif) -->
+        <g class="ring-counter">
+          <rect x="115" y="115" width="170" height="170" fill="none" stroke="#2F6F4E" stroke-opacity="0.55" stroke-width="1.25" />
+          <rect x="115" y="115" width="170" height="170" fill="none" stroke="#D4A23E" stroke-opacity="0.45" stroke-width="1.25" transform="rotate(45 200 200)" />
+        </g>
+
+        <!-- Center Medallion -->
+        <circle cx="200" cy="200" r="78" fill="#181411" stroke="#D4A23E" stroke-width="2" />
+        <text x="200" y="182" text-anchor="middle" fill="#A89B87" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="2">ETHIOPIAN</text>
+        <text x="200" y="216" text-anchor="middle" fill="#D4A23E" font-family="Fraunces, serif" font-size="38" font-weight="700">2019</text>
+        <text x="200" y="238" text-anchor="middle" fill="#F4ECD8" font-family="Noto Sans Ethiopic, sans-serif" font-size="13">ታኅሣሥ ፳፪</text>
+      </svg>
+      <div class="mode-note" id="mode-note">
+        12 months × 30 days + Pagume (5–6 days) = still 2019
+      </div>
+    </aside>
+  </main>
+
+  <div class="tibeb-bar" aria-hidden="true"></div>
+
+  <script>
+    (function () {
+      var months = [
+        "Meskerem", "Tikimt", "Hidar", "Tahsas", "Tir", "Yekatit",
+        "Megabit", "Miazia", "Ginbot", "Sene", "Hamle", "Nehase", "Pagume"
+      ];
+      var ring = document.getElementById("month-ring");
+      var svgNS = "http://www.w3.org/2000/svg";
+      for (var i = 0; i < months.length; i++) {
+        var angle = (i / months.length) * Math.PI * 2 - Math.PI / 2;
+        var x = 200 + Math.cos(angle) * 158;
+        var y = 200 + Math.sin(angle) * 158;
+        var dot = document.createElementNS(svgNS, "circle");
+        dot.setAttribute("cx", x.toFixed(1));
+        dot.setAttribute("cy", y.toFixed(1));
+        dot.setAttribute("r", i === 3 ? "5.5" : (i === 12 ? "4.5" : "3"));
+        dot.setAttribute("fill", i === 3 ? "#D4A23E" : (i === 12 ? "#2F6F4E" : "#A89B87"));
+        ring.appendChild(dot);
+
+        var lx = 200 + Math.cos(angle) * 184;
+        var ly = 200 + Math.sin(angle) * 184 + 3;
+        var label = document.createElementNS(svgNS, "text");
+        label.setAttribute("x", lx.toFixed(1));
+        label.setAttribute("y", ly.toFixed(1));
+        label.setAttribute("text-anchor", "middle");
+        label.setAttribute("fill", i === 3 ? "#D4A23E" : "#A89B87");
+        label.setAttribute("font-family", "JetBrains Mono, monospace");
+        label.setAttribute("font-size", i === 3 ? "10" : "8.5");
+        label.textContent = months[i].slice(0, 3).toUpperCase();
+        ring.appendChild(label);
+      }
+
+      var habeshaOnly = false;
+      var btn = document.getElementById("perspective-btn");
+      var headline = document.getElementById("headline");
+      var story = document.getElementById("story");
+      var cardGreg = document.getElementById("card-gregorian");
+      var cardHab = document.getElementById("card-habesha");
+      var modeNote = document.getElementById("mode-note");
+
+      btn.addEventListener("click", function () {
+        habeshaOnly = !habeshaOnly;
+        if (habeshaOnly) {
+          headline.innerHTML = 'What 2027? <br /><span class="year-2019">2019 Forever</span>.';
+          story.innerHTML = 'No New Year panic here. Ethiopian New Year (Enkutatash) was back in September — enjoy 8 more months of <strong>2019 E.C.</strong> and an extra month called Pagume.';
+          cardGreg.classList.remove("world-urgent");
+          cardHab.classList.add("active");
+          btn.textContent = "Back to 2027 Reality";
+          modeNote.textContent = "Buna time · Addis Ababa (EAT, UTC+3) · 2019 E.C.";
+        } else {
+          headline.innerHTML = 'Tomorrow is <span class="strike-2027">2027</span>.<br />We are still in <span class="year-2019">2019</span>.';
+          story.innerHTML = 'While the rest of the world counts down the final hours of 2026, the Habesha calendar sits calmly in <strong>$eth_date_str</strong> — nearly eight years behind, unbothered, with a 13th month still in reserve.';
+          cardGreg.classList.add("world-urgent");
+          btn.textContent = "Switch to Habesha Mode";
+          modeNote.textContent = "12 months × 30 days + Pagume (5–6 days) = still 2019";
+        }
+      });
+
+      function pad(n) {
+        return n < 10 ? "0" + n : "" + n;
+      }
+
+      function tick() {
+        var now = new Date();
+        var target = new Date(2027, 0, 1, 0, 0, 0);
+        var diff = target.getTime() - now.getTime();
+        var el = document.getElementById("countdown");
+        if (habeshaOnly) {
+          el.textContent = "2020 E.C. in 254 days";
+          return;
+        }
+        if (diff <= 0) {
+          el.textContent = "World: 2027 · Habesha: Still 2019";
+          return;
+        }
+        var totalSec = Math.floor(diff / 1000);
+        var h = Math.floor(totalSec / 3600);
+        var m = Math.floor((totalSec % 3600) / 60);
+        var s = totalSec % 60;
+        el.textContent = "2027 in " + pad(h) + ":" + pad(m) + ":" + pad(s);
+      }
+
+      tick();
+      setInterval(tick, 1000);
+    })();
+  </script>
+</body>
+</html>
+"""
+}
+
+test "rendered html mentions 2027 and 2019" {
+    let html = render_site_html(to_ethiopian(2026, 12, 31))
+    assert html.contains("2027")
+    assert html.contains("2019 E.C.")
+    assert html.contains("Tahsas 22, 2019 E.C.")
+    assert html.contains("ታኅሣሥ")
+}
