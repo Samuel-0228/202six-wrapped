@@ -21,8 +21,8 @@ pub fn render_site_html(today: EthiopianDate) -> str {
       --ink: #F4ECD8;
       --muted: #8E8372;
       --rule: #241F19;
-      --gold: #D4A23E;
-      --red: #B83B28;
+      --gold: #D94432;
+      --red: #D94432;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
