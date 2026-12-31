@@ -1,6 +1,6 @@
 namespace habesha_2019
 
-/// Render the minimal animated HTML document for the Habesha 2019-in-2027-eve page.
+/// Render a plain, minimal HTML page for 2027-eve / Habesha 2019 E.C.
 pub fn render_site_html(today: EthiopianDate) -> str {
     let eth_date_str = "${today.month_name} ${today.day}, ${today.year} E.C."
     let eth_geez_str = "${today.month_geez} ${today.day}፣ ፳፻፲፱ ዓ.ም."
@@ -12,516 +12,211 @@ pub fn render_site_html(today: EthiopianDate) -> str {
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>2027 Tomorrow, Still 2019</title>
-  <meta name="description" content="Tomorrow is 2027 in the Gregorian calendar, but for Habesha it is still Tahsas 2019 E.C. Built in Blood." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;600&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;600&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #0E0C0A;
       --ink: #F4ECD8;
-      --muted: #9A8F7D;
-      --rule: #26201A;
+      --muted: #8E8372;
+      --rule: #241F19;
       --gold: #D4A23E;
       --red: #B83B28;
-      --green: #2F6F4E;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
-    html, body {
-      min-height: 100%;
+    body {
       background: var(--bg);
       color: var(--ink);
       font-family: 'Outfit', 'Noto Sans Ethiopic', sans-serif;
+      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
 
-    .tibeb-line {
-      height: 3px;
-      width: 100%;
-      background: repeating-linear-gradient(
-        90deg,
-        var(--green) 0 18px,
-        var(--gold) 18px 36px,
-        var(--red) 36px 54px,
-        var(--bg) 54px 60px
-      );
-      background-size: 120px 3px;
-      animation: tibeb-slide 16s linear infinite;
-    }
-
-    @keyframes tibeb-slide {
-      from { background-position: 0 0; }
-      to { background-position: 120px 0; }
-    }
-
-    .wrap {
-      max-width: 980px;
+    main {
+      max-width: 680px;
       margin: 0 auto;
-      padding: 56px 24px 72px;
-    }
-
-    .hero {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 48px;
-      align-items: center;
-      padding-bottom: 56px;
-      border-bottom: 1px solid var(--rule);
-    }
-
-    @media (min-width: 820px) {
-      .hero {
-        grid-template-columns: 1.2fr 0.8fr;
-        gap: 64px;
-      }
-    }
-
-    .eyebrow {
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 20px;
+      padding: 80px 24px;
     }
 
     h1 {
-      font-size: clamp(2.6rem, 5.5vw, 4.4rem);
-      font-weight: 700;
-      line-height: 1.02;
+      font-size: clamp(2.2rem, 6vw, 3.6rem);
+      font-weight: 600;
+      line-height: 1.08;
       letter-spacing: -0.03em;
-      margin-bottom: 20px;
+      margin-bottom: 16px;
     }
 
     .strike {
       color: var(--red);
       text-decoration: line-through;
-      text-decoration-thickness: 3px;
+      text-decoration-thickness: 2.5px;
     }
 
-    .float-2019 {
+    .y2019 {
       color: var(--gold);
       display: inline-block;
-      animation: drift 4.2s ease-in-out infinite;
+      animation: drift 4s ease-in-out infinite;
     }
 
     @keyframes drift {
       0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-4px); }
+      50% { transform: translateY(-3px); }
     }
 
-    .lead {
-      font-size: 1.08rem;
-      font-weight: 300;
-      line-height: 1.65;
+    p {
       color: var(--muted);
-      max-width: 48ch;
+      font-weight: 300;
+      font-size: 1.05rem;
       margin-bottom: 36px;
     }
 
-    .lead strong {
-      color: var(--ink);
-      font-weight: 600;
-    }
-
-    .dates {
+    .row {
       display: flex;
       flex-wrap: wrap;
-      gap: 36px;
+      gap: 40px;
       padding: 20px 0;
       border-top: 1px solid var(--rule);
       border-bottom: 1px solid var(--rule);
-      margin-bottom: 28px;
+      margin-bottom: 48px;
     }
 
-    .date-label {
+    .label {
       font-size: 11px;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--muted);
       margin-bottom: 4px;
     }
 
-    .date-val {
-      font-size: 1.75rem;
+    .val {
+      font-size: 1.4rem;
       font-weight: 600;
-      letter-spacing: -0.02em;
     }
 
-    .date-sub {
+    .sub {
       font-size: 0.9rem;
       font-weight: 300;
       color: var(--muted);
-      margin-top: 2px;
     }
 
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 24px;
-    }
-
-    .toggle-link {
-      appearance: none;
-      background: none;
-      border: 1px solid var(--gold);
-      color: var(--gold);
-      font-family: 'Outfit', sans-serif;
-      font-size: 14px;
-      font-weight: 600;
-      padding: 10px 18px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: background 160ms ease, color 160ms ease;
-    }
-
-    .toggle-link:hover {
-      background: var(--gold);
-      color: var(--bg);
-    }
-
-    .countdown {
-      font-size: 14px;
-      font-weight: 400;
-      color: var(--muted);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .wheel-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .wheel-svg {
-      width: 100%;
-      max-width: 340px;
-      height: auto;
-      overflow: visible;
-    }
-
-    .ring-cw {
-      transform-origin: 200px 200px;
-      animation: cw 60s linear infinite;
-    }
-
-    .ring-ccw {
-      transform-origin: 200px 200px;
-      animation: ccw 42s linear infinite;
-    }
-
-    @keyframes cw {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
-    @keyframes ccw {
-      from { transform: rotate(360deg); }
-      to { transform: rotate(0deg); }
-    }
-
-    .wheel-caption {
-      margin-top: 12px;
+    h2 {
       font-size: 12px;
-      color: var(--muted);
-      text-align: center;
-    }
-
-    .bench {
-      padding-top: 44px;
-    }
-
-    .bench-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 12px;
-      margin-bottom: 20px;
-    }
-
-    .bench-title {
-      font-size: 14px;
       font-weight: 600;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: var(--gold);
-    }
-
-    .bench-note {
-      font-size: 13px;
-      font-weight: 300;
       color: var(--muted);
+      margin-bottom: 12px;
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
       font-variant-numeric: tabular-nums;
+      font-size: 14px;
     }
 
     th, td {
       text-align: left;
-      padding: 12px 8px;
+      padding: 10px 0;
       border-bottom: 1px solid var(--rule);
-      font-size: 14px;
     }
 
     th {
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
       color: var(--muted);
+      font-weight: 400;
+      font-size: 12px;
     }
 
     td.num, th.num {
       text-align: right;
     }
 
-    tr.highlight td {
+    tr.blood td {
       color: var(--gold);
-      font-weight: 600;
-    }
-
-    .bar-track {
-      width: 100%;
-      max-width: 180px;
-      height: 4px;
-      background: var(--rule);
-      display: inline-block;
-      vertical-align: middle;
-      margin-left: 8px;
-    }
-
-    .bar-fill {
-      height: 100%;
-      background: var(--gold);
-      display: block;
-    }
-
-    .bar-fill.muted {
-      background: var(--muted);
-      opacity: 0.65;
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .tibeb-line, .float-2019, .ring-cw, .ring-ccw {
-        animation: none !important;
-      }
+      .y2019 { animation: none; }
     }
   </style>
 </head>
 <body>
-  <div class="tibeb-line" aria-hidden="true"></div>
+  <main>
+    <h1>
+      Tomorrow is <span class="strike">2027</span>.<br />
+      Still in <span class="y2019">2019</span>.
+    </h1>
 
-  <main class="wrap">
-    <section class="hero">
+    <p>
+      The world is a day away from 2027, while the Habesha calendar is still in $eth_date_str. Built in Blood 0.0.28.
+    </p>
+
+    <div class="row">
       <div>
-        <div class="eyebrow">Blood 0.0.28 · 13 Months of Sunshine</div>
-
-        <h1 id="headline">
-          Tomorrow is <span class="strike">2027</span>.<br />
-          Still in <span class="float-2019">2019</span>.
-        </h1>
-
-        <p class="lead" id="story">
-          The world is hours away from 2027, while the Habesha calendar sits in
-          <strong>$eth_date_str</strong> — unbothered, with a 13th month to spare.
-        </p>
-
-        <div class="dates">
-          <div>
-            <div class="date-label">Gregorian</div>
-            <div class="date-val">2026 → 2027</div>
-            <div class="date-sub">Dec 31, 2026</div>
-          </div>
-          <div>
-            <div class="date-label">Ethiopian (Ge'ez)</div>
-            <div class="date-val" style="color: var(--gold);">2019 E.C.</div>
-            <div class="date-sub">$eth_date_str · $eth_geez_str</div>
-          </div>
-        </div>
-
-        <div class="actions">
-          <button class="toggle-link" id="perspective-btn" type="button">
-            Switch to Habesha Mode
-          </button>
-          <span class="countdown" id="countdown" aria-live="polite">
-            2027 in --:--:--
-          </span>
-        </div>
+        <div class="label">Gregorian</div>
+        <div class="val">2026 → 2027</div>
+        <div class="sub">Dec 31, 2026</div>
       </div>
-
-      <div class="wheel-wrap" aria-label="13-month Ethiopian calendar wheel">
-        <svg class="wheel-svg" viewBox="0 0 400 400" role="img" aria-labelledby="wheel-title">
-          <title id="wheel-title">13-Month Ethiopian Calendar Wheel showing 2019 E.C.</title>
-          <g class="ring-cw" id="month-ring">
-            <circle cx="200" cy="200" r="172" fill="none" stroke="#26201A" stroke-width="1.2" stroke-dasharray="5 6" />
-            <circle cx="200" cy="200" r="144" fill="none" stroke="#D4A23E" stroke-opacity="0.3" stroke-width="1" />
-          </g>
-          <g class="ring-ccw">
-            <rect x="118" y="118" width="164" height="164" fill="none" stroke="#2F6F4E" stroke-opacity="0.5" stroke-width="1" />
-            <rect x="118" y="118" width="164" height="164" fill="none" stroke="#D4A23E" stroke-opacity="0.4" stroke-width="1" transform="rotate(45 200 200)" />
-          </g>
-          <circle cx="200" cy="200" r="76" fill="#0E0C0A" stroke="#D4A23E" stroke-width="1.5" />
-          <text x="200" y="182" text-anchor="middle" fill="#9A8F7D" font-family="Outfit, sans-serif" font-size="11" letter-spacing="2">ETHIOPIAN</text>
-          <text x="200" y="216" text-anchor="middle" fill="#D4A23E" font-family="Outfit, sans-serif" font-size="38" font-weight="700">2019</text>
-          <text x="200" y="238" text-anchor="middle" fill="#F4ECD8" font-family="Noto Sans Ethiopic, sans-serif" font-size="13">ታኅሣሥ ፳፪</text>
-        </svg>
-        <div class="wheel-caption" id="mode-note">
-          12 × 30 days + Pagume = still 2019
-        </div>
+      <div>
+        <div class="label">Habesha</div>
+        <div class="val" style="color: var(--gold);">2019 E.C.</div>
+        <div class="sub">$eth_date_str · $eth_geez_str</div>
       </div>
-    </section>
+    </div>
 
-    <section class="bench" aria-label="Local benchmark metrics">
-      <div class="bench-head">
-        <span class="bench-title">Measured Local Benchmark</span>
-        <span class="bench-note">5 runs after warmup · same Ethiopian calendar + HTML assertion</span>
-      </div>
-      <table>
-        <thead>
-          <tr>
-            <th>Runtime / Command</th>
-            <th class="num">Median (ms)</th>
-            <th class="num">Min (ms)</th>
-            <th class="num">Max (ms)</th>
-            <th>Relative</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr class="highlight">
-            <td>Blood 0.0.28 (`blood check`)</td>
-            <td class="num">12.83</td>
-            <td class="num">12.35</td>
-            <td class="num">17.89</td>
-            <td><span class="bar-track"><span class="bar-fill" style="width: 5%;"></span></span></td>
-          </tr>
-          <tr class="highlight">
-            <td>Blood 0.0.28 (`blood lint`)</td>
-            <td class="num">13.94</td>
-            <td class="num">12.75</td>
-            <td class="num">16.43</td>
-            <td><span class="bar-track"><span class="bar-fill" style="width: 6%;"></span></span></td>
-          </tr>
-          <tr>
-            <td>Python 3.14.4 (`python3`)</td>
-            <td class="num">28.59</td>
-            <td class="num">27.78</td>
-            <td class="num">28.97</td>
-            <td><span class="bar-track"><span class="bar-fill muted" style="width: 10%;"></span></span></td>
-          </tr>
-          <tr>
-            <td>Node.js v26.8.1 (`node`)</td>
-            <td class="num">58.18</td>
-            <td class="num">56.16</td>
-            <td class="num">66.73</td>
-            <td><span class="bar-track"><span class="bar-fill muted" style="width: 20%;"></span></span></td>
-          </tr>
-          <tr>
-            <td>Go 1.23.2 (`go test`)</td>
-            <td class="num">289.70</td>
-            <td class="num">281.88</td>
-            <td class="num">316.45</td>
-            <td><span class="bar-track"><span class="bar-fill muted" style="width: 45%;"></span></span></td>
-          </tr>
-          <tr>
-            <td>Blood 0.0.28 (`blood test --engine vm`)</td>
-            <td class="num">794.50</td>
-            <td class="num">780.56</td>
-            <td class="num">805.38</td>
-            <td><span class="bar-track"><span class="bar-fill muted" style="width: 100%;"></span></span></td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
+    <h2>Local Benchmark (5 runs, median)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Command</th>
+          <th class="num">Median (ms)</th>
+          <th class="num">Min (ms)</th>
+          <th class="num">Max (ms)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="blood">
+          <td>Blood 0.0.28 (blood check)</td>
+          <td class="num">12.83</td>
+          <td class="num">12.35</td>
+          <td class="num">17.89</td>
+        </tr>
+        <tr class="blood">
+          <td>Blood 0.0.28 (blood lint)</td>
+          <td class="num">13.94</td>
+          <td class="num">12.75</td>
+          <td class="num">16.43</td>
+        </tr>
+        <tr>
+          <td>Python 3.14.4</td>
+          <td class="num">28.59</td>
+          <td class="num">27.78</td>
+          <td class="num">28.97</td>
+        </tr>
+        <tr>
+          <td>Node.js v26.8.1</td>
+          <td class="num">58.18</td>
+          <td class="num">56.16</td>
+          <td class="num">66.73</td>
+        </tr>
+        <tr>
+          <td>Go 1.23.2 (go test)</td>
+          <td class="num">289.70</td>
+          <td class="num">281.88</td>
+          <td class="num">316.45</td>
+        </tr>
+        <tr>
+          <td>Blood 0.0.28 (blood test --engine vm)</td>
+          <td class="num">794.50</td>
+          <td class="num">780.56</td>
+          <td class="num">805.38</td>
+        </tr>
+      </tbody>
+    </table>
   </main>
-
-  <script>
-    (function () {
-      var months = [
-        "Meskerem", "Tikimt", "Hidar", "Tahsas", "Tir", "Yekatit",
-        "Megabit", "Miazia", "Ginbot", "Sene", "Hamle", "Nehase", "Pagume"
-      ];
-      var ring = document.getElementById("month-ring");
-      var svgNS = "http://www.w3.org/2000/svg";
-      for (var i = 0; i < months.length; i++) {
-        var angle = (i / months.length) * Math.PI * 2 - Math.PI / 2;
-        var x = 200 + Math.cos(angle) * 158;
-        var y = 200 + Math.sin(angle) * 158;
-        var dot = document.createElementNS(svgNS, "circle");
-        dot.setAttribute("cx", x.toFixed(1));
-        dot.setAttribute("cy", y.toFixed(1));
-        dot.setAttribute("r", i === 3 ? "5" : (i === 12 ? "4" : "2.5"));
-        dot.setAttribute("fill", i === 3 ? "#D4A23E" : (i === 12 ? "#2F6F4E" : "#9A8F7D"));
-        ring.appendChild(dot);
-
-        var lx = 200 + Math.cos(angle) * 184;
-        var ly = 200 + Math.sin(angle) * 184 + 3;
-        var label = document.createElementNS(svgNS, "text");
-        label.setAttribute("x", lx.toFixed(1));
-        label.setAttribute("y", ly.toFixed(1));
-        label.setAttribute("text-anchor", "middle");
-        label.setAttribute("fill", i === 3 ? "#D4A23E" : "#9A8F7D");
-        label.setAttribute("font-family", "Outfit, sans-serif");
-        label.setAttribute("font-size", i === 3 ? "10" : "8.5");
-        label.textContent = months[i].slice(0, 3).toUpperCase();
-        ring.appendChild(label);
-      }
-
-      var habeshaOnly = false;
-      var btn = document.getElementById("perspective-btn");
-      var headline = document.getElementById("headline");
-      var story = document.getElementById("story");
-      var modeNote = document.getElementById("mode-note");
-
-      btn.addEventListener("click", function () {
-        habeshaOnly = !habeshaOnly;
-        if (habeshaOnly) {
-          headline.innerHTML = 'What 2027?<br /><span class="float-2019">2019 Forever</span>.';
-          story.innerHTML = 'Enkutatash was back in September. Enjoy 8 more months of <strong>2019 E.C.</strong> and a 13th month in reserve.';
-          btn.textContent = "Back to 2027 Reality";
-          modeNote.textContent = "Addis Ababa (EAT, UTC+3) · 2019 E.C.";
-        } else {
-          headline.innerHTML = 'Tomorrow is <span class="strike">2027</span>.<br />Still in <span class="float-2019">2019</span>.';
-          story.innerHTML = 'The world is hours away from 2027, while the Habesha calendar sits in <strong>$eth_date_str</strong> — unbothered, with a 13th month to spare.';
-          btn.textContent = "Switch to Habesha Mode";
-          modeNote.textContent = "12 × 30 days + Pagume = still 2019";
-        }
-      });
-
-      function pad(n) {
-        return n < 10 ? "0" + n : "" + n;
-      }
-
-      function tick() {
-        var now = new Date();
-        var target = new Date(2027, 0, 1, 0, 0, 0);
-        var diff = target.getTime() - now.getTime();
-        var el = document.getElementById("countdown");
-        if (habeshaOnly) {
-          el.textContent = "2020 E.C. in 254 days";
-          return;
-        }
-        if (diff <= 0) {
-          el.textContent = "World: 2027 · Habesha: Still 2019";
-          return;
-        }
-        var totalSec = Math.floor(diff / 1000);
-        var h = Math.floor(totalSec / 3600);
-        var m = Math.floor((totalSec % 3600) / 60);
-        var s = totalSec % 60;
-        el.textContent = "2027 in " + pad(h) + ":" + pad(m) + ":" + pad(s);
-      }
-
-      tick();
-      setInterval(tick, 1000);
-    })();
-  </script>
 </body>
 </html>
 """
