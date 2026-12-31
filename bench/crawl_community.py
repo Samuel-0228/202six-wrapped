@@ -12,8 +12,8 @@ SEEDS = [
     "selfmadecoder", "birhan_nega", "N4tnael", "Day_Dreamers1",
     "LifeAfterMovingOut", "Luna_moonmam",
 ]
-TARGET_PUBLIC_CHANNELS = 120
-MAX_PAGES = 2
+TARGET_PUBLIC_CHANNELS = 280
+MAX_PAGES = 3
 WORKERS = 12
 SKIP = {"telegram", "share", "joinchat", "addstickers", "proxy", "s", "iv", "bg"}
 
