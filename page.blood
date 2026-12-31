@@ -918,7 +918,7 @@ pub fn render_site_html(today: EthiopianDate) -> str {
         <a
           class="share-btn share-btn-primary"
           id="share-page-tg"
-          href="https://t.me/share/url?url=https%3A%2F%2Fhabesha-2019.pages.dev&text=Tomorrow%20is%202027%2C%20still%20in%202019%20E.C.%20%E2%80%94%202026%20Ethiopian%20Tech%20Community%20Recap%20(293%20channels)"
+          href="https://t.me/share/url?url=https%3A%2F%2F202six-wrapped.pages.dev%2F&text=Tomorrow%20is%202027%2C%20still%20in%202019%20E.C.%20%E2%80%94%202026%20Ethiopian%20Tech%20Community%20Recap%20(293%20channels)"
           target="_blank"
           rel="noopener noreferrer"
         >Share Recap on Telegram ↗</a>
@@ -1202,11 +1202,11 @@ pub fn render_site_html(today: EthiopianDate) -> str {
       if (copyBtn) {
         copyBtn.addEventListener("click", function () {
           if (!currentHandle) return;
-          var url = new URL(window.location.href);
-          url.searchParams.set("c", currentHandle);
+          var shareUrl = "https://202six-wrapped.pages.dev/?c=" + encodeURIComponent(currentHandle);
           if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(url.toString()).then(function () {
+            navigator.clipboard.writeText(shareUrl).then(function () {
               copyBtn.textContent = "Copied!";
+              setTimeout(function () { copyBtn.textContent = "Copy recap link"; }, 1800);
             });
           }
         });
@@ -1263,34 +1263,15 @@ pub fn render_site_html(today: EthiopianDate) -> str {
             resetBtn.addEventListener("click", function () {
               input.value = "";
               activeTopic = "all";
+              activeCat = "all";
               currentPage = 1;
-              if (copyPageBtn) {
-        copyPageBtn.addEventListener("click", function () {
-          var url = window.location.origin + window.location.pathname;
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(url).then(function () {
-              copyPageBtn.textContent = "Copied!";
-              setTimeout(function () { copyPageBtn.textContent = "Copy Page Link"; }, 1800);
-            });
-          }
-        });
-      }
-
-      if (dirTabs) {
-        dirTabs.addEventListener("click", function (e) {
-          var btn = e.target.closest(".dir-tab");
-          if (!btn) return;
-          activeCat = btn.getAttribute("data-cat") || "all";
-          currentPage = 1;
-          var btns = dirTabs.querySelectorAll(".dir-tab");
-          for (var i = 0; i < btns.length; i++) {
-            btns[i].classList.toggle("active", btns[i] === btn);
-          }
-          render();
-        });
-      }
-
-      if (pills) {
+              if (dirTabs) {
+                var tbtns = dirTabs.querySelectorAll(".dir-tab");
+                for (var t = 0; t < tbtns.length; t++) {
+                  tbtns[t].classList.toggle("active", tbtns[t].getAttribute("data-cat") === "all");
+                }
+              }
+              if (pills) {
                 var btns = pills.querySelectorAll(".pill");
                 for (var k = 0; k < btns.length; k++) {
                   btns[k].classList.toggle("active", btns[k].getAttribute("data-topic") === "all");
@@ -1397,7 +1378,7 @@ pub fn render_site_html(today: EthiopianDate) -> str {
 
       if (copyPageBtn) {
         copyPageBtn.addEventListener("click", function () {
-          var url = window.location.origin + window.location.pathname;
+          var url = "https://202six-wrapped.pages.dev/";
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(url).then(function () {
               copyPageBtn.textContent = "Copied!";
