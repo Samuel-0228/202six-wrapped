@@ -227,6 +227,76 @@ pub fn render_site_html(today: EthiopianDate) -> str {
     .wrapped-by:hover {
       color: var(--ink);
     }
+
+    .directory {
+      margin-bottom: 48px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .search-box {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--rule);
+      color: var(--ink);
+      font-family: 'Outfit', sans-serif;
+      font-size: 1rem;
+      padding: 12px 0;
+      margin-bottom: 12px;
+      outline: none;
+    }
+
+    .search-box:focus {
+      border-bottom-color: var(--gold);
+    }
+
+    .search-box::placeholder {
+      color: var(--muted);
+    }
+
+    .dir-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .dir-row {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .dir-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+
+    .dir-handle {
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.98rem;
+    }
+
+    .dir-handle:hover {
+      text-decoration: underline;
+    }
+
+    .dir-what {
+      color: var(--ink);
+      font-size: 0.92rem;
+      font-weight: 400;
+    }
+
+    .dir-story {
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 300;
+    }
+
   </style>
 </head>
 <body>
@@ -237,7 +307,7 @@ pub fn render_site_html(today: EthiopianDate) -> str {
     </h1>
 
     <p>
-      The world is a day away from 2027, while the Habesha calendar is still in $eth_date_str. Built in Blood 0.0.28.
+      Community Recap 2026
     </p>
 
     <div class="row">
@@ -297,6 +367,20 @@ pub fn render_site_html(today: EthiopianDate) -> str {
       </p>
     </section>
 
+
+    <section class="directory" id="community-directory">
+      <h2>Searchable Channel Profiles · 125 Channels</h2>
+      <input
+        type="search"
+        id="ch-search"
+        class="search-box"
+        placeholder="Search @handle, name, project, or story (e.g. ARADAW, @Luna_moonmam, AI, font)..."
+        aria-label="Search community channels"
+      />
+      <div class="dir-meta" id="dir-meta">Showing 125 of 125 channels</div>
+      <div id="dir-list"></div>
+    </section>
+
     <h2>Local Benchmark (5 runs, median)</h2>
     <table>
       <thead>
@@ -350,6 +434,58 @@ pub fn render_site_html(today: EthiopianDate) -> str {
   <a class="wrapped-by" href="https://t.me/savvy_society" target="_blank" rel="noopener noreferrer">
     wrapped by <span>samuel</span>
   </a>
+
+  <script>
+    (function () {
+      var CHANNELS = [{"h": "kiduschronicless", "n": "Kidus's Chronicles", "w": "Indie builder & agent-swarm creator", "s": "Co-shipped ARADAW (2,600+ downloads), amplified GDG Addis & AASTU, and reminded builders to compare Day 1 to their own last week."}, {"h": "Mike_Endale", "n": "Mike", "w": "Developer, mentor & writer (SMA)", "s": "Shared candid resilience notes ('you may bend, you may fall, but that's okay'), hosted the final sma.et Q&A of 2026, and received an unexpected $300 gift."}, {"h": "Dagmawi_Babi", "n": "Dagmawi Babi 🇪🇹", "w": "AI researcher, developer & writer (ScholarXIV)", "s": "Built ScholarXIV & ScholarXIV Learn (80 free interactive lessons) and readied a desktop coding-agent app for early 2027."}, {"h": "Robi_makes_stuff", "n": "Robi makes stuff", "w": "Product builder & weekly shipper (Odit, Links.et)", "s": "Logged 51+ consecutive weeks of shipping in 2026—redesigning Odit wallets, expanding Links.et, and closing loops with a year-end showreel."}, {"h": "miheretabtrysstuff", "n": "GTB", "w": "Builder, podcaster & app maker (GTB)", "s": "Hosted The Art of Shipping live podcast and shipped Cinemato App builds through December."}, {"h": "birhan_nega", "n": "Birhan Nega", "w": "Full-stack builder & hackathon winner", "s": "Won 100,000 ETB at an ALX Hackathon with Team As-Sunah (@sifendev, @salimsirajofficial) and launched Livery Build."}, {"h": "sambeecoding", "n": "Sambee 🐝", "w": "Android & backend developer", "s": "Built Drive Quiet (silencing phone distractions while driving) and wrote on architecture in the AI era."}, {"h": "sifendev", "n": "Mr. SeeFun.Dev", "w": "Software engineer & ALX hackathon winner", "s": "Part of Team As-Sunah's 100,000 ETB ALX Hackathon win alongside @birhan_nega."}, {"h": "GDGAddis", "n": "GDG Addis", "w": "Google Developer Group Addis Ababa", "s": "Hosted DevFest Addis & Dec 26 meetup with international Cloud AI & Women Techmakers speakers."}, {"h": "selfmadecoder", "n": "Tech Nerd", "w": "Game & product builder (Tech Nerd)", "s": "Launched open-world Addis Ababa game ARADAW (2,600+ downloads) and organized the Dec 31 all-nighter at Abrhot Library."}, {"h": "OnyxDesignx", "n": "Onyx Design ⚡️", "w": "Onyx Design ⚡️", "s": "ማይክሮሶፍት የWindows ባለቤት ነው። ታዲያ የክላውድ ደንበኞቹ በብዛት Linux የሚጠቀሙት ለምንድን ነው? ማይክሮሶፍት ራሱ እንደሚለው፣ በAzure ላይ ደንበኞች ከሚጠቀሙት የኮምፒውተር አቅም ከ60% በላይ የሚሠራው በLinux ነው። ምክንያቶቹ አራት ናቸው፦ 1. Cost (ወጪ) አብዛኞቹ የLinu..."}, {"h": "ethelglyphs", "n": "Ethel Glyphs", "w": "Ethiopic typography & font studio", "s": "Released Roha (ሮሃ), a new Amharic typeface, alongside #Roha_X_Ethiopic_Playing_Card."}, {"h": "codeandthought", "n": "Code and Thought", "w": "Code and Thought", "s": "Food is always on our plates, and we become what we eat. I want my partner, kids, and me to have strong, healthy bodies ☺️ . I also want to understand what causes different diseases and how ..."}, {"h": "bunyanchannel", "n": "Bunyan|ቡንያን|بُنْيَان", "w": "Bunyan|ቡንያን|بُنْيَان", "s": "AI AND CLIMATE At the COP31 United Nations Climate Conference in Turkey, a new initiative called the Antalya AI Pledge was introduced to encourage technology companies to make AI more enviro..."}, {"h": "leotriesdesign", "n": "Leo Design (Non - Design)", "w": "Leo Design (Non - Design)", "s": "hiii everyone!! ♡ okay, so i finally did it. i've been thinking about starting this channel for a while, and here we are! i'm meklit, a software engineering student who loves tech, building ..."}, {"h": "Fuadbuild", "n": "DEVpoet 《فؤيد بن سعادة》", "w": "Developer & designer (DEVpoet)", "s": "Co-built Livery Build with @birhan_nega and joined the Dec 31 Abrhot Library all-nighter."}, {"h": "Mikhel_W", "n": "MIKHEL", "w": "MIKHEL", "s": "A little wrap-up of DevFest! Honestly, it was such a good experience One of the things that made the day was seeing so familiar ppl around and finally getting the chance to meet every single..."}, {"h": "shegocodes", "n": "shego.codes", "w": "Developer & creative builder", "s": "Made Top 10 in Telegram Creative Awards 2026 (1,500+ nominations) and built Save the Butt while bored at GDG."}, {"h": "XcodeAndChill", "n": "Yohannes Haile", "w": "3D & web creative developer (Yohannes Haile)", "s": "Built a giant 3D cake on the internet where every candle holds someone's 2026 win."}, {"h": "ruths_journey", "n": "Ruth's journey", "w": "Ruth's journey", "s": "Who’s ready for the next YouTube videooo? Meet up vloggg coming soonnnn"}, {"h": "DoughNutDrops", "n": "DoughNut 🍩", "w": "DoughNut 🍩", "s": "I dont think I've seen something soooo good. Damnn this is fire"}, {"h": "eyuelzerostuff", "n": "Eyuel Zero's Stuff", "w": "Builder, filmmaker & storyteller", "s": "Top-10 finalist in Telegram Creative Awards 2026; wrote honestly about 2026's highs and lows and inspired peers' yearly showreels."}, {"h": "addisassistantai", "n": "Addis AI", "w": "Addis AI", "s": "A farmer calls the support line. Senait answers in Tigrinya. Senait is one of 7 Tigrinya voices in Addis Voices 2. Try Senait in Voice Lab at addisassistant.com . @addisassistantai"}, {"h": "shu_codes", "n": "Shu~codes", "w": "Shu~codes", "s": "Guys, let's talk about AI for a moment. 👀 I see many people getting worried that AI is going to take over digital jobs. Some are even losing motivation, and others have completely stopped le..."}, {"h": "savvy_society", "n": "Built Savvy", "w": "Builder showcase & community aggregator (Built Savvy)", "s": "Connected builders across Ethiopia in 2026, highlighting student tools, Links.et, @fabrika assistants, and indie launches."}, {"h": "software_guy", "n": "Software Guy", "w": "Software Guy", "s": "I filmed my whole sunday in singapore and didn't say a single word"}, {"h": "b1n1yamBuilds", "n": "Biniyam", "w": "Biniyam", "s": "been away for a while... first things first, finishing my chess AI"}, {"h": "kinfishfarms", "n": "KiNFiSH Farms", "w": "KiNFiSH Farms", "s": "couple of my sites been running on mac mini and yeah im swarm migrating lol"}, {"h": "natyiu0", "n": "Natyiu", "w": "Natyiu", "s": "I filmed my whole sunday in singapore and didn't say a single word woke up in my capsule, went to church, got a black coffee, coded, then caught the sunset on a rented bike it's 13 minutes l..."}, {"h": "ScholarXIV", "n": "ScholarXIV", "w": "Public Telegram channel", "s": "Papers and lab blogs, finally in one place. • scholarxiv.com/homepage?view=blogs You can now read, save, cite and chat with posts from OpenAI, Anthropic, Google DeepMind, Meta AI, Prime Inte..."}, {"h": "thechillcodinglounge", "n": "The Chill Coding Lounge", "w": "The Chill Coding Lounge", "s": "Had the goofiest most cartoonish moment yesterday night. The breaker flipped at around 11:30pm at night. So I go out of the house to switch it on. As I go downstairs, I had the nastiest slip..."}, {"h": "aletcloud_official", "n": "AletCloud", "w": "Local Ethiopian cloud platform (AletCloud)", "s": "Introduced self-service Cloud VPS and Git-Push app hosting hosted inside Addis Ababa."}, {"h": "scholarxivataau", "n": "ScholarXIV@AAU", "w": "ScholarXIV@AAU", "s": "Something big is coming soon, so keep an eye on this channel @scholarxivataau"}, {"h": "ekddesign", "n": "EKD Designs", "w": "EKD Designs", "s": "Finished designing & building another tool 😂 @ekddesign"}, {"h": "studyvibewithnova", "n": "Supernovae", "w": "Supernovae", "s": "Take ... This is how @studyvibewithnova motivate me lol"}, {"h": "chapidevtalks", "n": "Chapi Dev Talks", "w": "Chapi Dev Talks", "s": "This one focuses more on crazy motion than storytelling, also for Nuzz. Produced by Mostra on December 17, 2026."}, {"h": "codeandcoffee1", "n": "Code & Coffee", "w": "Code & Coffee", "s": "I filmed my whole sunday in singapore and didn't say a single word"}, {"h": "BuildandBeyond", "n": "Build & Beyond", "w": "Build & Beyond", "s": "hiii welcome to Build & Beyond ;) frontend, backend, everyone in between 💚 🧡 we build stuff, then we log off together"}, {"h": "filiksyos", "n": "Fili", "w": "Fili", "s": "I like both, but ግመል because it can be domesticated 🙂"}, {"h": "cyber_Guardian5", "n": "Cyber Guardians 🎅", "w": "Cyber Guardians 🎅", "s": "Getting too many wild reactions but this one 💀 @thechillcodinglounge 😂"}, {"h": "STEMwithMurad", "n": "STEM with Murad 🇪🇹", "w": "STEM with Murad 🇪🇹", "s": "If you call yourself a developer, spotting this SQL bug should take less than 5 seconds. Note: Vibe coders, no AI allowed."}, {"h": "MuradTadesse", "n": "Murad Tadesse (Official Channel)☪️🇪🇹", "w": "Murad Tadesse (Official Channel)☪️🇪🇹", "s": "ወሎዬ ዱዓእ ሲያደርግ… «እኔን የሚያስረሳ → ብትሰጥልኝሳ!» ይላል። ቤተ ክህነትን እንታደግ ብለው በውሸት ትርክት ጠላት እያበዛ በሚዲያ፣ በምሁር ሽፋን፣ በጥላቻ ሰበካ… ይፋዊና ህቡዕ ጥምረት የመሰረተው ቡድን፤ በደጉ ዘመን ያወሩትንና የበሉትን ሳይቀር በአደባባይ ሚስጥር እየተዘካዘኩ… ለኛ ያዘጋጁትን..."}, {"h": "Simret_exe", "n": "Simret.exe", "w": "Simret.exe", "s": "After a lot of tokens and back and forth ARADAW is out now 🇪🇹 Addis Ababa, open world. Walk it, ride it, drive it, fly over it. Bole, Merkato, Piassa, Meskel Square. Free on Windows and Mac ..."}, {"h": "rb_wk", "n": "Robi's hub", "w": "Robi's hub", "s": "Main channel : @robi_makes_stuff Marketing channel : @robi_markets_stuff Discussion group : @cmsv3 Files channel : https://t.me/+irL-YmsNiEMwZTI8 Portfolio : robi.work Age : 25 , INTP-A , Le..."}, {"h": "on_creative", "n": "ON", "w": "ON", "s": "things i noticed if you want to make big money in graphic design, learn the boring stuff templates. brochures. company profiles. corporate work nobody posts on instagram. it doesn't need out..."}, {"h": "dot_rut", "n": "DOT_RUTH", "w": "DOT_RUTH", "s": "Meet the judges of the IDEEZA Vibe Inventing Online Hackathon"}, {"h": "eyudevs", "n": "Eyu Devs", "w": "Developer & bot builder (Eyu Devs)", "s": "Rebuilt @techvibe_zbot from the ground up and opened it free to all Telegram channel owners."}, {"h": "ruhambek", "n": "Sapphire Builds.", "w": "Sapphire Builds.", "s": "i stole bros car but he is so calm about it 😂 its kinda funny cant wait till civilians have guns"}, {"h": "byte_philosopher", "n": "Bytephilosopher", "w": "Bytephilosopher", "s": "I built ማነው? a pass-and-play imposter game in Amharic with Ethiopian words to play with friends. Try it: https://manew-dun.vercel.app If you enjoy it, check out the code and give it a star: ..."}, {"h": "fetescript", "n": "FeteScript", "w": "FeteScript", "s": "Building in the age of AI is taking a lot of the fun out of it. We ship things fast, but often without understanding the technical details of what we're building. So I built Blueprint 📖 Past..."}, {"h": "yoyosportsaddis", "n": "Yoyo Sports", "w": "Yoyo Sports", "s": "📋 CONFIRMED PLAYERS LIST Here are the players who have secured their spots for tonight! If your plans change and you can no longer make it, please let us know ASAP so we can free up your spo..."}, {"h": "N4tnael", "n": "Natnael & Chill", "w": "Developer & product thinker (Natnael & Chill)", "s": "Shared his 2026 thesis: devs are now businesspeople learning to market and monetize what they build."}, {"h": "Luna_moonmam", "n": "Luna's pathway🤗", "w": "Amharic AI & mobile builder (Hohe)", "s": "Launched Hohe in open beta for Amharic voice & AI chat, reflecting on turning childhood doubt into gratitude."}, {"h": "KeO_Coder", "n": "Ken", "w": "Ken", "s": "How much line of what? Lol 😁 Im gonna have to ask Claude lmao Honestly speaking a few lines maybe 1 or 2 @KeO_Coder"}, {"h": "yearprogresset", "n": "YearProgressET", "w": "YearProgressET", "s": "Active in 2026 (40 recent posts scanned)."}, {"h": "EthiopianAII", "n": "Ethiopian Artificial Intelligence Institute", "w": "Ethiopian Artificial Intelligence Institute", "s": "የኢትዮጵያ የኤአይና ዲጂታል ቴክኖሎጂ አቅሞች በአብርሆት ቤተ መጽሐፍት ለዕይታ ቀረቡ ኢትዮጵያ በሰው ሠራሽ አስተውሎት እና በዲጂታል ቴክኖሎጂ ዘርፍ እያስመዘገበች ያለችውን እድገትና እያበለጸገች የምትገኘውን አቅም ለሕዝብ ለማስተዋወቅ ያለመ የቴክኖሎጂ አውደ ርዕይ በአብርሆት ቤተ መጽሐፍት ተከፍቷል። ..."}, {"h": "kewticomponents", "n": "Kewti components", "w": "Open-source Ethiopian UI library (Kewti)", "s": "Launched Kewti v1.0 with Ethiopian calendar components and official Ethiopian bank & org logos."}, {"h": "make_ideeza", "n": "IDEEZA OFFICIAL", "w": "IDEEZA OFFICIAL", "s": "The Monday Circuit ⚡️ 5 things buzzing in hardware this week 1️⃣ RAM is the new gold. AI data centers are buying up memory and storage, and retail SSD shipments fell 19% in 2025. 2️⃣ Big AI,..."}, {"h": "SurafelYimam", "n": "Surafel | ሱራፌል.", "w": "Surafel | ሱራፌል.", "s": "this is the tunnel song not heroes. reason why the book is always better than the movies."}, {"h": "sheikhhusseinbeshir", "n": "شيخ حسين بشير", "w": "شيخ حسين بشير", "s": "የዕውቀትና የሥነ ምግባር ኮርስ «የአስተሳሰብ ባርነት ከአካል ባርነት የበለጠ ከባድ ነው።» አእምሯችንን ከአስተሳሰብ ገደቦች ነፃ በማውጣት፣ የቁርኣንና የሱናን መልእክት በጥልቀት ለመረዳትና መልካም ሥነ ምግባር ለመገንባት የተዘጋጀ ኮርስ። የኮርሱ ዋና ይዘቶች 1. የሙስሊም ሥነ ምግባር፣ የነቢዩ (ﷺ)..."}, {"h": "username", "n": "Telegram Usernames", "w": "Telegram Usernames", "s": "You can set up a public username on Telegram. It then becomes possible for other users to find you by that username — you will appear in contacts search under ‘global results’. This allows t..."}, {"h": "philofix", "n": "philofix.", "w": "philofix.", "s": "Temer was the warm-up. 🔥 The next one is taller, it glows at night, and there's a good chance it's holding your money. Say the name if you know it 👇"}, {"h": "type_habesha", "n": "TypeHabesha", "w": "TypeHabesha", "s": "Movie Typography Time The beauty of Dune trillogy typographic wordmark breakdown. የኛም ሃገር ፊልሞች ርዕሳቸውን ባማረ ኪነጽሑፍ የምናይበትን ቀን ያምጣልን። Breakdown made by Kenny Kenray ✍️ @type_habesha"}, {"h": "Day_Dreamers1", "n": "Genesis", "w": "Creator & humorist (Genesis)", "s": "Won Funniest Creator in the Telegram Creative Awards 2026."}, {"h": "burhanops", "n": "Bυɾԋαɳ-Ops", "w": "Bυɾԋαɳ-Ops", "s": "Now I’m a codex Ambassador 😁 thanks @burhanops @sifendev"}, {"h": "IrisMovies2", "n": "Movie Updates | Phono.cc", "w": "Movie Updates | Phono.cc", "s": "https://shai-hulud-1rj.pages.dev/ repo: https://github.com/khurrambhutto/shai-hulud"}, {"h": "Profs_Journal", "n": "Prof's Journal", "w": "Prof's Journal", "s": "My second streaming platform is going to be a banger with the same team, @Yohannes_Misganaw . I hope you know the first one, phonofilm.cc . For one product, we have more than 11+ platforms t..."}, {"h": "blackiebytes", "n": "Blackie Bytes", "w": "Blackie Bytes", "s": "broooo, I tried kickboxing for the first time today and it hit me that I couldn’t even kill a fly with a slap 😭 😭"}, {"h": "KiyaplusX", "n": "𝐊𝐢𝐲𝐚+", "w": "𝐊𝐢𝐲𝐚+", "s": "I filmed my whole sunday in singapore and didn't say a single word woke up in my capsule, went to church, got a black coffee, coded, then caught the sunset on a rented bike it's 13 minutes l..."}, {"h": "itsluuumi", "n": "itsLuuumi📌", "w": "itsLuuumi📌", "s": "Trying out grease pencil on Blender for the first time! Following this cat tutorial below but...eh got a bit side tracked 👀 https://youtu.be/ngmHw0apHsI?si=NI5e38smidUtlPq_"}, {"h": "thedevsafari", "n": "DevSafari", "w": "DevSafari", "s": "- - - - -ተስፋ መቁረጥስ??? - - - - - ተስፋ ላለመቁረጥ የሚሰጠው ሩብ እንኳን አስተሳሰብ ለምን ለተስፋ መቁረጥስ??? ተስፋ መቁረጥስ ካለመቁረጡ በላይ ህመም የለውም ? ጭካኔ አይፈልግም ? ከኔ ይለፍ : የኔ አይደለም : ለኔ አይሆንም ቀላል ነውን ? ወረትስ ነው ? በማይሆን ነገር ተስፋ ..."}, {"h": "jamidev", "n": "Jami", "w": "Jami", "s": "This is the Jami channel 📢 News and updates on Jami and JamiDev land here first: new features, releases, and fixes. Turn on notifications so you don’t miss a launch. @jamidev"}, {"h": "edentity_crisis", "n": "Edentity Crisis", "w": "Edentity Crisis", "s": "Few more images of friends from yesterday :) (Posting bad pictures of @Edentity_Crisis has become a favorite hobby of mine 😅 )"}, {"h": "hacker_news_feed", "n": "Hacker News", "w": "Hacker News", "s": "Cryptography's Main-Character-Syndrome Problem (Score: 151+ in 5 hours) Link: https://readhacker.news/s/7d8Cv Comments: https://readhacker.news/c/7d8Cv"}, {"h": "SamOnTheWay121", "n": "Hey, It’s Sam", "w": "Hey, It’s Sam", "s": "I had fun today at GDG. It was great meeting a lot of people. I was mainly with @eyuelzerostuff and @Robi_makes_stuff"}, {"h": "Ashangulit_Y", "n": "Ashangulit💜🌻", "w": "Ashangulit💜🌻", "s": "Am getting my self the skala leave in conditioner Ama have to do my research on which one i need for my hair type tho."}, {"h": "semer_nur", "n": "SEMER NUR", "w": "SEMER NUR", "s": "Frontend vs Backend ⚽️ Come play, cheer, or help out. Ya’ll pull up, take pics, vlog the day, hang out, and have fun. There are prizes too. Sponsoring? You can sponsor the event on the websi..."}, {"h": "ahbab_labs", "n": "Ahbab Labs🇸🇦🇪🇹🇾🇪", "w": "Ahbab Labs🇸🇦🇪🇹🇾🇪", "s": "Qari Abdulmuin's Quran app is live on Google Play 📖 Inspired by Dr. Misbah Sani Quran app. الحمد لله الذي بنعمته تتم الصالحات 🤍 Most of us only know Hafs. But the Quran has 10 qira'at, each ..."}, {"h": "startwithanam", "n": "Start with anam", "w": "Start with anam", "s": "Guys, I have a presentation. Learning from Chat AI RepL is really bad. However, when you ask Claude by giving him enough reason, goal, and what you expect at the end, and specifying what kin..."}, {"h": "zamranstudio", "n": "zamran studio | Get Inspired", "w": "zamran studio | Get Inspired", "s": "BeGeez got a new weight 😊 በግዕዝ የአማርኛ ፎንት @abyas20 - for the font @ethelglyphs #Weekend_Discount #መልካም_ሰንበት #Papillon"}, {"h": "fethudeen", "n": "Fetu Deen", "w": "Fetu Deen", "s": "The state here in Oregon has this public list of homes for ppl with disabilities, it shows which ones have a free bed.... but it's an excel with 32 columns . like who's gonna read that on a ..."}, {"h": "thisusernamewasavailable", "n": "Dad jokes and tech stuff", "w": "Dad jokes and tech stuff", "s": "New Feature on Kewti! We’ve expanded the Kewti with Kewti Logos! You can now easily find and copy official logos for Ethiopian banks, companies, and organizations directly into your apps and..."}, {"h": "web3Abyssinia", "n": "Abyssinian", "w": "Abyssinian", "s": "Hello Meme Traders, i just created a Telegram group where we share high-quality CA signals, discuss solid trade ideas and cook together. The Jujutsu Traders group has reached 36 members alre..."}, {"h": "oditet", "n": "Odit", "w": "Odit", "s": "My dumb financial decisions graphed love odit wrapped 👌 https://odit.et/wrapped check it out"}, {"h": "tikvahethiopia", "n": "TIKVAH-ETHIOPIA", "w": "TIKVAH-ETHIOPIA", "s": "ቁጠባዎ የወርቅ ዕድል ይዞልዎታል! 🏆 በድምሩ 200 ግራም ወርቅ፣ ቴሌቪዥኖች፣ የሳምሰንግ ስልኮች እና የቪዛ ፕሪፔይድ ካርዶች ይጠብቁዎታል! 📅 ከህዳር 28 እስከ ጥር 30፣ 2019 ዓ.ም. ይፍጠኑ ዛሬውኑ ይጀምሩ፤ ንግድዎን እያሳደጉ ወርቅ ይሸለሙ! 👉 https://bit.ly/SRGIIITe ደንብ እና..."}, {"h": "bighabesha_softwares", "n": "Big Habesha Tech", "w": "Big Habesha Tech", "s": "⭐️ ጨረታው እያለቀ ነው! — ሁለገብ ዘመናዊ የጁስ፣ የቡና እና የቅመማ ቅመም መፍጫ (Saachi Plus+ Blender Set) ✨ ለኩሽናዎ ሥራ ፍቱን መፍትሄ የሆነውን ኦሪጅናል Saachi Plus+ Countertop Blender Set (350W) በሳንቲሞች ብቻ የራስዎ የማድረግ ዕድልዎ አሁን በ Go..."}, {"h": "Abroid0", "n": "Abroid", "w": "Abroid", "s": "another day, another receipt. day 39. my own site got 79 commits today, and they are live. the blog is out there now. and a long, deep talk about agricultural insurance, the kind of day wher..."}, {"h": "birukl_l", "n": "Biruk", "w": "Biruk", "s": "🚀 Birr Gebeya Founding Team Member Opportunity We are looking for a highly committed and technically capable individual to join our fintech startup as a core team member.Birr Gebeya has offi..."}, {"h": "bakacodes", "n": "baka Codes", "w": "baka Codes", "s": "I am not as proud of my projects as I used to be. There was a time when I took so much pride in my work, in the architecture, the code, and every little decision that went into building some..."}, {"h": "ezras_channel", "n": "Ezra's Ramblings", "w": "Ezra's Ramblings", "s": "My mac battery life and thermals had been annoying until I found the culprit thanks to xitter. Turns out every worktree, every project and all my package registry junk was being reindexed by..."}, {"h": "anwarchangelog", "n": "Anwar's Changelog", "w": "Anwar's Changelog", "s": "For fun: 1. Describe your 2026 in one sentence without lying to yourself. 2. Which of your 2026 goals are you shamelessly copying to 2027? 3. If your 2026 was a GitHub repo, what would its l..."}, {"h": "FellowshipOfTheCode", "n": "Fellowship of the code", "w": "Fellowship of the code", "s": "This is the best piece of tech I have seen in a while https://x.com/osehmathias/status/2130723532367897064?s=19"}, {"h": "impact_protocol", "n": "ImpactProtocol", "w": "ImpactProtocol", "s": "Turn Your Ideas into Meaningful Community Action! Are you interested in turning your knowledge, creativity and innovative ideas into meaningful community action? CareBridge & Livelihoods Ini..."}, {"h": "Poems69", "n": "#Hashtag#", "w": "#Hashtag#", "s": "A single flower, found by chance on a quiet lakeshore. No garden, no planter, no sign of where it came from. Yet there it stood, shining bright despite my heavy heart. I was weary, I was unw..."}, {"h": "digitaldiaryofana", "n": "Anna’s ማስታወሻ", "w": "Anna’s ማስታወሻ", "s": "opening night is coming up and honestly, we really hope you can make it, it would mean so much to us if you could join us we are hosting this at jazz coffee(Infront of sido bldg.) on the thi..."}, {"h": "atocodes", "n": "አቶ Codes 🌼", "w": "አቶ Codes 🌼", "s": "Meet GeezKey — a customizable Amharic keyboard for Linux."}, {"h": "HappyLuckyChacho", "n": "Happy Lucky Chacho", "w": "Happy Lucky Chacho", "s": "GETASEW, GETCH. 🎨 None of this would have been possible without the blessed hands and mind of Getch. A visual artist from Bahir Dar, Getch teaches at Bahir Dar University, helping shape the ..."}, {"h": "ethcodes", "n": "Estifo codes", "w": "Estifo codes", "s": "We need Clickbait shields for titles across platforms for example daily.dev have Ai that analyze the post and give you honest summarized title for the content. this would save us from wastin..."}, {"h": "coderitt", "n": "እጩ ኮደሪት", "w": "እጩ ኮደሪት", "s": "እንግዲህ... እንደምታዩት, I am currently an \"እጩ\" right now (which is a little late, but true... ). Let's see how long this እጩነት lasts before I officially make it to ኮደሪት."}, {"h": "boost", "n": "Update to Boost", "w": "Update to Boost", "s": "To boost channels, update to the latest version of Telegram."}, {"h": "telegriveapp", "n": "Telegrive", "w": "Telegrive", "s": "Your music is buried in Telegram. 🎧 Hundreds of songs called \"Track 07.mp3\" that you'll never find again. So I built this. It takes the music sitting in your own Telegram and turns it into a..."}, {"h": "DagmawiBabiJobs", "n": "Dagmawi Babi Jobs", "w": "Dagmawi Babi Jobs", "s": "As the number of papers you have been publishing on ScholarXIV Journal is increasing, we wanted to give it a dedicated space along side our website so it's easier to share and get readers fo..."}, {"h": "NejwaNova", "n": "IhsanDev", "w": "IhsanDev", "s": "Building in the age of AI is taking a lot of the fun out of it. We ship things fast, but often without understanding the technical details of what we're building. So I built Blueprint 📖 Past..."}, {"h": "AWSAASTU", "n": "AWS Student Builder Group at AASTU", "w": "AWS Student Builder Group at AASTU", "s": "🚀 Are You Waiting to Learn AI/ML and Cloud/DevOps? Join the Track! Earn your AWS certification with exclusive international recognition . Take the track with advanced labs and explore the ad..."}, {"h": "GugutLogs", "n": "ጉጉት's Journey", "w": "ጉጉት's Journey", "s": "Sea Prince and the Fire Child (1981, Masami Hata) this is on yt btw but if you want to download"}, {"h": "nahuitsjustadamnlink", "n": "Nahu", "w": "Nahu", "s": "😂 Ai is wayy too powerfull. Last week I saw amazons new desig system and they had this cool procedural style that'd be a night mare to do on after effects. 🤣 And I built a web app for it usi..."}, {"h": "Be_Xpert", "n": "BeXpert", "w": "BeXpert", "s": "🟡 BE THE CODEFATHER! Imagine አንድ client comes to you and says, \"Can you build a complete system for my business?\" ምላሻችሁ ምን ይሆናል? 😊 A big project needs more than just knowing how to code. You..."}, {"h": "arcdemohq", "n": "Arcdemo", "w": "Arcdemo", "s": "At this point we are collecting credits like infinity stones 😡 but excited to share that ArcDemo was accepted into the E2B for Startups program. We received $20K in E2B credits + E2B Pro Tie..."}, {"h": "thepenanddreamss", "n": "Thepenanddreams", "w": "Thepenanddreams", "s": "🏛 Thepenanddreams, you deserve this. Before a single vote was cast, more than 1,500 people named the creators and projects they love most. Only ten made the final list for each award, and yo..."}, {"h": "shades_of_lightt", "n": "في ظلال النور", "w": "في ظلال النور", "s": "የአላህ መልክተኛ [ﷺ] እንዲህ ብለዋል: ‐ «በጀነት ውስጥ ሰገነቶች አሉ። ውጫቸው ከውስጥ፣ ውስጣቸውም ከውጭ ይታያል። ምግብን (ለድኻ) ላበላ፣ ሰላምታን ላበዛ፣ ሰዎች በተኙበት ተነስቶ ለሰገደ ሰው አላህ ያዘጋጃቸው ናቸው።» አሕመድ፣ ኢብኑ ኹዘይማ እና ኢብኑ ሒባን ዘግበውታል።"}, {"h": "ImmersiveAi", "n": "Immersive Ai", "w": "Immersive Ai", "s": "Meta released Muse Glimmer 1.5 and it's open model."}, {"h": "cyberified", "n": "CYBERIFIED", "w": "CYBERIFIED", "s": "Tayc - Alchemy (2017) 01. 6:15 Am 02. Drive in 03. Les filles 04. Tout reprendre 05. Divina 06. Le verre de trop 07. Boulevard 08. Philip Morris 09. Random 10. C'est elle Category: Albums #T..."}, {"h": "Seledadotio", "n": "ሰሌዳ | Seleda", "w": "ሰሌዳ | Seleda", "s": "አዳሩን በገዳሪፍ የተፈጸመው ጥቃት ‼️ - የሱዳን ፈጥኖ ደራሽ ኃይሎች (RSF) በገዳሪፍ ከተማ በሚገኘው አል-ረብዋ ሆቴል ላይ ጥቃት ፈፀመ። -ሱዳን ጥቃቱን በተመለከተ ምርመራ ጀምረናል ብላለች። -በጥቃቱ የአል ጃዚራ ቡድን ዒላማ ተደርጎ ሊሆን እንደሚችል የሚያሳዩ ምልክቶች አሉ ተብሏል፣አንድ የአልጀ..."}, {"h": "Exodus_Tola", "n": "Exodus | Creative PM", "w": "Exodus | Creative PM", "s": "Thank you all for applying! 🙏 We got so many applications, and it's honestly overwhelming. For now we have our 10 people. If we need more, we'll reach out to you. We'll also share any other ..."}, {"h": "Dani_Dev_diary", "n": "Dani's Dev Diary", "w": "Dani's Dev Diary", "s": "Codex community meet-up was an incredible moment. It was more than I expected. We got to experience the new ChatGPT 6.3 Astra model, play a game made by Fili, learn about UI/UX design tools ..."}, {"h": "tgstat", "n": "TGStat.ru — Аналитика Telegram-каналов и чатов", "w": "TGStat.ru — Аналитика Telegram-каналов и чатов", "s": "Проверка регистрации каналов в реестре РКН на TGStat Для Telegram-каналов на TGStat появилась отметка о наличии канала в реестре блогеров Роскомнадзора. Что за реестр? Реестр блогеров Роском..."}, {"h": "NoorTech_1", "n": "NoorTech", "w": "NoorTech", "s": "አንድ ነገር ልንገራችሁ በተለይ ታናናሾቸ፣ ብዙዎቻችን መተኛት እንፈልጋለን አንተኛም። ማረፍ እንፈልጋለን አናርፍም። ለምን? የሆን ችግር ፈች የሆነ ስራ ሰርተን የሰዎችን ችግር ለመፍታትና በዛ ምክንያት የራሳቸንን ህይወት መቀየር አይደል። ማንም ሰው በደከመበት ስራ የድካሙን ማግኘት ይፈልጋል። ለምሳሌ ..."}, {"h": "salimsirajofficial", "n": "SALIM SIRAJ", "w": "SALIM SIRAJ", "s": "Our next destination will be Makkah, inshallah. #areejtoursandtravel @salimsirajofficial"}, {"h": "EhudAI", "n": "Ehud AI studio", "w": "Ehud AI studio", "s": "Still not over Saturday 😄 You saw the morning of our launch, here's the afternoon. Good people, big laughs, and a lot of ቡና Were you there? Find yourself in the photos እናመሰግናለን ❤️ #EhudReady"}, {"h": "robi_markets_stuff", "n": "Robi markets stuff", "w": "Robi markets stuff", "s": "maybe an invite system for a pro trial ... ? not sure yet"}, {"h": "TGStatAPI", "n": "TGStat API", "w": "TGStat API", "s": "API Changelog: ▪️ Метод posts/search : - добавлена поддержка расширенного синтаксиса запросов - добавлен фильтр peerType, для возможности поиска публикаций \"только по каналам\", или \"только п..."}, {"h": "TGStatAcademy", "n": "Академия TGStat", "w": "Академия TGStat", "s": "🚗 6 новогодних активностей для канала с небольшой командой Во второй половине декабря ленты перегружены подборками, итогами года и акциями. В этой ситуации легко поддаться желанию запустить ..."}, {"h": "Ghion", "n": "ghion", "w": "ghion", "s": "God help me how many times i change what the Trok design (Principle) is 😭 😭 😭 😂"}, {"h": "realimds", "n": "MOSELY", "w": "MOSELY", "s": "Imagine how beautiful the Creator must be if His creation can melt my heart 🤌 ❤ @realimds"}, {"h": "LifeAfterMovingOut", "n": "Life After Moving Out", "w": "Addis solo-living & adulting chronicles", "s": "Launched Nov 2026 documenting first power outages before dinner, budgeting, and market runs."}];
+      var input = document.getElementById("ch-search");
+      var list = document.getElementById("dir-list");
+      var meta = document.getElementById("dir-meta");
+
+      function esc(s) {
+        return String(s)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function render(q) {
+        var term = (q || "").trim().toLowerCase().replace(/^@/, "");
+        var matches = term
+          ? CHANNELS.filter(function (c) {
+              return (
+                c.h.toLowerCase().indexOf(term) !== -1 ||
+                c.n.toLowerCase().indexOf(term) !== -1 ||
+                c.w.toLowerCase().indexOf(term) !== -1 ||
+                c.s.toLowerCase().indexOf(term) !== -1
+              );
+            })
+          : CHANNELS;
+
+        meta.textContent = "Showing " + matches.length + " of " + CHANNELS.length + " channels";
+        var html = "";
+        for (var i = 0; i < matches.length; i++) {
+          var c = matches[i];
+          html +=
+            '<div class="dir-row">' +
+              '<div class="dir-top">' +
+                '<a class="dir-handle" href="https://t.me/' + esc(c.h) + '" target="_blank" rel="noopener noreferrer">@' + esc(c.h) + '</a>' +
+                '<span class="dir-what">' + esc(c.w) + '</span>' +
+              '</div>' +
+              '<div class="dir-story">' + esc(c.s) + '</div>' +
+            '</div>';
+        }
+        list.innerHTML = html;
+      }
+
+      input.addEventListener("input", function () {
+        render(input.value);
+      });
+      render("");
+    })();
+  </script>
+
 </body>
 </html>
 """
