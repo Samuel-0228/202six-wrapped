@@ -10,11 +10,15 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 SEEDS = [
     "savvy_society", "Robi_makes_stuff", "Dagmawi_Babi", "kiduschronicless",
     "selfmadecoder", "birhan_nega", "N4tnael", "Day_Dreamers1",
-    "LifeAfterMovingOut", "Luna_moonmam",
+    "LifeAfterMovingOut", "Luna_moonmam", "KeO_coder", "BethorabyBeth",
+    "nahomssandbox", "DSCAASTU", "CSEC_ASTU", "kewticomponents",
+    "GDGAddis", "miheretabtrysstuff", "Fuadbuild", "natyiu0", "shegocodes",
+    "eyuelzerostuff", "XcodeAndChill", "sambeecoding", "sifendev",
+    "salimsirajofficial", "ethelglyphs", "aletcloud_official", "ScholarXIV",
 ]
-TARGET_PUBLIC_CHANNELS = 280
-MAX_PAGES = 3
-WORKERS = 12
+TARGET_PUBLIC_CHANNELS = 360
+MAX_PAGES = 5
+WORKERS = 16
 SKIP = {"telegram", "share", "joinchat", "addstickers", "proxy", "s", "iv", "bg"}
 
 
