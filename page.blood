@@ -19,9 +19,14 @@ pub fn render_site_html(today: EthiopianDate) -> str {
   <meta property="og:title" content="Still in 2019 tho, but here is your channel recap." />
   <meta property="og:description" content="2026 Ethiopian Telegram builder community recap across 333 channels and 27,023 posts, searchable creator profiles, launches, and key stories." />
   <meta property="og:url" content="https://habesha-2019.pages.dev/" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="https://habesha-2019.pages.dev/og-recap.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Still in 2019 · 2026 Ethiopian Tech Community Channel Recap" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Still in 2019 tho, but here is your channel recap." />
   <meta name="twitter:description" content="2026 Ethiopian Telegram builder community recap across 333 channels and 27,023 posts, searchable creator profiles, launches, and key stories." />
+  <meta name="twitter:image" content="https://habesha-2019.pages.dev/og-recap.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;600&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet" />
