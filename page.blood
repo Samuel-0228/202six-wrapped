@@ -56,7 +56,7 @@ pub fn render_site_html(today: EthiopianDate) -> str {
     }
 
     .y2019 {
-      color: var(--gold);
+      color: var(--red);
       display: inline-block;
       animation: drift 4s ease-in-out infinite;
     }
