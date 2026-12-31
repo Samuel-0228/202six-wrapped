@@ -11,7 +11,7 @@ pub fn render_site_html(today: EthiopianDate) -> str {
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2027 Tomorrow, Still 2019</title>
+  <title>Still in 2019 · 2026 Channel Recap</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;600&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet" />
@@ -604,8 +604,8 @@ pub fn render_site_html(today: EthiopianDate) -> str {
   <main>
     <div id="home-view">
     <h1>
-      Tomorrow is <span class="strike">2027</span>.<br />
-      Still in <span class="y2019">2019</span>.
+      Still in <span class="y2019">2019</span> tho,<br />
+      but here is your channel recap.
     </h1>
 
     <p>
@@ -879,7 +879,7 @@ pub fn render_site_html(today: EthiopianDate) -> str {
         if (push) syncParam("c", "", true);
         recapPage.style.display = "none";
         homeView.style.display = "block";
-        document.title = "2027 Tomorrow, Still 2019";
+        document.title = "Still in 2019 · 2026 Channel Recap";
       }
 
       if (recapBack) {
