@@ -261,6 +261,7 @@
     }
 
     .directory {
+      scroll-margin-top: 16px;
       margin-bottom: 48px;
       padding-bottom: 36px;
       border-bottom: 1px solid var(--rule);
@@ -1307,21 +1308,31 @@
         });
       }
 
+      function goToSearch() {
+        if (currentHandle) showHome(true);
+        var dirSection = document.getElementById("community-directory");
+        if (dirSection) {
+          dirSection.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+        setTimeout(function () { input.focus({ preventScroll: true }); }, 350);
+      }
+
       var topSearchBtn = document.getElementById("top-search-btn");
       if (topSearchBtn) {
-        topSearchBtn.addEventListener("click", function () {
-          if (currentHandle) showHome(true);
-          input.scrollIntoView({ behavior: "smooth", block: "center" });
-          input.focus({ preventScroll: true });
-        });
+        topSearchBtn.addEventListener("click", goToSearch);
       }
+
+      input.addEventListener("focus", function () {
+        var dirSection = document.getElementById("community-directory");
+        if (dirSection && Math.abs(dirSection.getBoundingClientRect().top) > 24) {
+          dirSection.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
 
       document.addEventListener("keydown", function (e) {
         if (e.key === "/" && document.activeElement !== input && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) {
           e.preventDefault();
-          if (currentHandle) showHome(true);
-          input.scrollIntoView({ behavior: "smooth", block: "center" });
-          input.focus({ preventScroll: true });
+          goToSearch();
         }
       });
 
