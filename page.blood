@@ -497,6 +497,87 @@ pub fn render_site_html(today: EthiopianDate) -> str {
       line-height: 1.5;
     }
 
+    .recap-joke-box {
+      padding: 12px 14px;
+      border: 1px solid var(--rule);
+      border-left: 3px solid var(--gold);
+      border-radius: 6px;
+      font-size: 0.96rem;
+      font-weight: 400;
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    .recap-meta-list {
+      list-style: none;
+      margin-top: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .recap-meta-list li {
+      padding: 8px 12px;
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      font-size: 0.93rem;
+      font-weight: 400;
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    .recap-meta-empty {
+      font-size: 0.92rem;
+      font-weight: 300;
+      color: var(--muted);
+    }
+
+    .dir-shipped {
+      margin-top: 6px;
+      font-size: 0.82rem;
+      color: var(--ink);
+      font-weight: 400;
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      line-height: 1.45;
+    }
+
+    .dir-shipped-tag {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--red);
+      flex-shrink: 0;
+    }
+
+    .dir-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .dir-badge {
+      font-size: 11px;
+      font-weight: 500;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--rule);
+      color: var(--muted);
+    }
+
+    .dir-badge-win {
+      border-color: rgba(217, 68, 50, 0.45);
+      color: var(--ink);
+    }
+
+    .dir-badge-fund {
+      border-color: rgba(244, 236, 216, 0.3);
+      color: var(--ink);
+    }
+
     .recap-themes {
       display: flex;
       flex-wrap: wrap;
@@ -927,6 +1008,12 @@ pub fn render_site_html(today: EthiopianDate) -> str {
       <div class="recap-sec-label" id="recap-shipped-label">2026 Highlights &amp; Shipped</div>
       <div class="recap-text" id="recap-achieved" style="margin-bottom:10px;"></div>
       <ul class="recap-shipped" id="recap-shipped"></ul>
+      <div class="recap-sec-label" id="recap-joke-label">Joke They Abused in 2026</div>
+      <div class="recap-joke-box" id="recap-joke"></div>
+      <div class="recap-sec-label" id="recap-won-label">Hackathons &amp; Competitions Won</div>
+      <div id="recap-won"></div>
+      <div class="recap-sec-label" id="recap-funded-label">Funding, Grants &amp; Credits</div>
+      <div id="recap-funded"></div>
       <div class="recap-sec-label" id="recap-story-label">Their 2026 Story</div>
       <div class="recap-text" id="recap-story"></div>
       <div class="recap-sec-label" id="recap-posts-label">Recent 2026 Posts</div>
@@ -1027,7 +1114,7 @@ pub fn render_site_html(today: EthiopianDate) -> str {
         var achEl = document.getElementById("recap-achieved");
         var shippedEl = document.getElementById("recap-shipped");
         var shippedLabel = document.getElementById("recap-shipped-label");
-        var bullets = c.d && c.d.length ? c.d : [];
+        var bullets = (c.sh && c.sh.length) ? c.sh : (c.d && c.d.length ? c.d : []);
         achEl.textContent = (c.g && (!bullets.length || c.g !== bullets[0])) ? c.g : "";
         achEl.style.display = achEl.textContent ? "block" : "none";
         if (bullets.length) {
@@ -1038,6 +1125,19 @@ pub fn render_site_html(today: EthiopianDate) -> str {
           shippedLabel.style.display = "none";
           shippedEl.style.display = "none";
           shippedEl.innerHTML = "";
+        }
+        document.getElementById("recap-joke").textContent = c.jk || "Kept it strictly on-topic — no running joke logged.";
+        var wonEl = document.getElementById("recap-won");
+        if (c.wn && c.wn.length) {
+          wonEl.innerHTML = '<ul class="recap-meta-list">' + c.wn.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>";
+        } else {
+          wonEl.innerHTML = '<div class="recap-meta-empty">No hackathon or competition wins recorded in 2026.</div>';
+        }
+        var fundedEl = document.getElementById("recap-funded");
+        if (c.fn && c.fn.length) {
+          fundedEl.innerHTML = '<ul class="recap-meta-list">' + c.fn.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>";
+        } else {
+          fundedEl.innerHTML = '<div class="recap-meta-empty">Bootstrapped / self-funded (no external funding recorded in 2026).</div>';
         }
         var storyEl = document.getElementById("recap-story");
         var storyLabel = document.getElementById("recap-story-label");
@@ -1128,7 +1228,7 @@ pub fn render_site_html(today: EthiopianDate) -> str {
             c.n.toLowerCase().indexOf(term) !== -1 ||
             c.w.toLowerCase().indexOf(term) !== -1 ||
             c.g.toLowerCase().indexOf(term) !== -1 ||
-            (c.p || []).join(" ").toLowerCase().indexOf(term) !== -1 || (c.d || []).join(" ").toLowerCase().indexOf(term) !== -1
+            (c.p || []).join(" ").toLowerCase().indexOf(term) !== -1 || (c.d || []).join(" ").toLowerCase().indexOf(term) !== -1 || (c.sh || []).join(" ").toLowerCase().indexOf(term) !== -1 || (c.jk || "").toLowerCase().indexOf(term) !== -1 || (c.wn || []).join(" ").toLowerCase().indexOf(term) !== -1 || (c.fn || []).join(" ").toLowerCase().indexOf(term) !== -1
           ) {
             matches.push({ idx: i, c: c });
           }
@@ -1207,6 +1307,13 @@ pub fn render_site_html(today: EthiopianDate) -> str {
           var avHtml = c.a
             ? '<img class="dir-avatar" src="' + esc(c.a) + '" alt="' + esc(c.n) + '" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'inline-flex\'" /><span class="dir-fallback" style="display:none">' + initial + '</span>'
             : '<span class="dir-fallback">' + initial + '</span>';
+          var shippedHtml = (c.sh && c.sh.length)
+            ? '<div class="dir-shipped"><span class="dir-shipped-tag">Shipped</span><span>' + esc(c.sh[0]) + (c.sh.length > 1 ? ' · +' + (c.sh.length - 1) + ' more' : '') + '</span></div>'
+            : '';
+          var badges = [];
+          if (c.wn && c.wn.length) badges.push('<span class="dir-badge dir-badge-win">🏆 ' + esc(c.wn[0]) + '</span>');
+          if (c.fn && c.fn.length) badges.push('<span class="dir-badge dir-badge-fund">💸 ' + esc(c.fn[0]) + '</span>');
+          var badgesHtml = badges.length ? '<div class="dir-badges">' + badges.join("") + '</div>' : '';
           html +=
             '<a class="dir-row" href="?c=' + encodeURIComponent(c.h) + '" data-idx="' + item.idx + '" style="text-decoration:none">' +
               avHtml +
@@ -1216,6 +1323,8 @@ pub fn render_site_html(today: EthiopianDate) -> str {
                   '<span class="dir-what">' + esc(c.w) + '</span>' +
                 '</div>' +
                 '<div class="dir-story">' + esc(c.g) + '</div>' +
+                shippedHtml +
+                badgesHtml +
               '</div>' +
               '<span class="dir-arrow">→</span>' +
             '</a>';
@@ -1361,4 +1470,9 @@ test "rendered html mentions 2027 and 2019" {
     assert html.contains("2019 E.C.")
     assert html.contains("Tahsas 22, 2019 E.C.")
     assert html.contains("ታኅሣሥ")
+    assert html.contains("recap-shipped")
+    assert html.contains("Joke They Abused in 2026")
+    assert html.contains("recap-joke")
+    assert html.contains("recap-won")
+    assert html.contains("recap-funded")
 }

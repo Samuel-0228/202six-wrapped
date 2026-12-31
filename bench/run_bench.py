@@ -8,7 +8,7 @@ import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ENV = os.environ.copy()
-ENV["PATH"] = f"/home/lap/.blood/bin:{ENV.get('PATH', '')}"
+ENV["PATH"] = f"{os.path.expanduser('~/.blood/bin')}:{ENV.get('PATH', '')}"
 
 TARGETS = [
     ("Blood 0.0.28 (blood check)", ["blood", "check"], ROOT),
