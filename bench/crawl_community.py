@@ -18,6 +18,52 @@ WORKERS = 12
 SKIP = {"telegram", "share", "joinchat", "addstickers", "proxy", "s", "iv", "bg"}
 
 
+EMOJI_RE = re.compile(
+    "["
+    "\U0001F1E0-\U0001F1FF"  # flags
+    "\U0001F300-\U0001F5FF"  # symbols & pictographs
+    "\U0001F600-\U0001F64F"  # emoticons
+    "\U0001F680-\U0001F6FF"  # transport & map
+    "\U0001F700-\U0001F77F"
+    "\U0001F780-\U0001F7FF"
+    "\U0001F800-\U0001F8FF"
+    "\U0001F900-\U0001F9FF"  # supplemental symbols
+    "\U0001FA00-\U0001FAFF"  # chess, extended pictographs
+    "\U00002600-\U000026FF"  # misc symbols
+    "\U00002700-\U000027BF"  # dingbats
+    "\U00002300-\U000023FF"  # misc technical
+    "\U00002B00-\U00002BFF"  # misc symbols & arrows
+    "\U000025A0-\U000025FF"  # geometric shapes
+    "\U0000FE00-\U0000FE0F"  # variation selectors
+    "\U0000200D"             # zero-width joiner
+    "\U000020E3"             # combining enclosing keycap
+    "\U000E0020-\U000E007F"  # tag characters
+    "]+",
+    flags=re.UNICODE,
+)
+
+
+def strip_emojis(text):
+    """Remove all emoji characters, variation selectors, and ZWJ sequences."""
+    return EMOJI_RE.sub(" ", text)
+
+
+def normalize_post_text(text, max_len=200):
+    """Strip emojis, normalize whitespace/punctuation, and cleanly rewrite snippets."""
+    cleaned = strip_emojis(text)
+    cleaned = re.sub(r"\s+", " ", cleaned).strip()
+    cleaned = re.sub(r"\s+([,.;:!?])", r"\1", cleaned)
+    cleaned = re.sub(r"([.!?])\s*\|\s*", r"\1 ", cleaned)
+    cleaned = re.sub(r"\s*\|\s*", ". ", cleaned)
+    cleaned = cleaned.strip(" -–—•·|")
+    if len(cleaned) > max_len:
+        cut = cleaned[:max_len].rsplit(" ", 1)[0].rstrip(" ,;:-–—")
+        if cut and cut[-1] not in ".!?":
+            cut += "..."
+        cleaned = cut
+    return cleaned
+
+
 def fetch(ch, before=None):
     url = f"https://t.me/s/{ch}" + (f"?before={before}" if before else "")
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
@@ -44,7 +90,8 @@ def crawl_one(ch):
                 re.S,
             )
             if mt:
-                title = html.unescape(re.sub(r"<[^>]+>", "", mt.group(1))).strip()
+                raw_title = html.unescape(re.sub(r"<[^>]+>", "", mt.group(1)))
+                title = normalize_post_text(raw_title, max_len=120)
         blocks = body.split("tgme_widget_message_wrap")[1:]
         if not blocks:
             break
@@ -86,7 +133,9 @@ def crawl_one(ch):
                     if hl != ch.lower() and not hl.endswith("bot") and hl not in SKIP:
                         out_links[h] += 1
                 if len(snippets) < 3 and len(txt) > 50:
-                    snippets.append(txt[:200])
+                    rewritten = normalize_post_text(txt, max_len=200)
+                    if len(rewritten) > 40:
+                        snippets.append(rewritten)
         if new == 0 or oldest is None:
             break
         before = oldest
