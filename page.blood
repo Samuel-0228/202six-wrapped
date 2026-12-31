@@ -111,6 +111,29 @@ pub fn render_site_html(today: EthiopianDate) -> str {
       margin-bottom: 12px;
     }
 
+    .explain {
+      margin-bottom: 48px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .explain h3 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin: 22px 0 6px;
+    }
+
+    .explain p {
+      margin-bottom: 12px;
+      font-size: 0.98rem;
+    }
+
+    .explain strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
     table {
       width: 100%;
       border-collapse: collapse;
@@ -166,6 +189,25 @@ pub fn render_site_html(today: EthiopianDate) -> str {
         <div class="sub">$eth_date_str · $eth_geez_str</div>
       </div>
     </div>
+
+    <section class="explain">
+      <h2>Why 2019 When Tomorrow Is 2027</h2>
+
+      <h3>1. Two Calculations of the Incarnation (Annianus vs. Dionysius)</h3>
+      <p>
+        The 7-to-8-year gap comes from an ancient disagreement over when Jesus was conceived and born. Around <strong>400 AD</strong>, the Egyptian monk <strong>Annianus of Alexandria</strong> calculated the Annunciation as March 25, AD 9 (Julian), setting Year 1 of the Alexandrian/Ethiopian Incarnation Era to <strong>August 29, AD 8</strong>. Over a century later (~<strong>525 AD</strong>), the Roman monk <strong>Dionysius Exiguus</strong> built the Western <em>Anno Domini</em> (AD) system and placed that same event roughly eight years earlier. Western Europe—and eventually the 1582 Gregorian calendar—adopted Dionysius's timeline, while Ethiopia preserved Annianus's.
+      </p>
+
+      <h3>2. Why the Gap Jumps From 7 to 8 Years at Midnight</h3>
+      <p>
+        The two calendars also start their years in different seasons. The Ethiopian New Year (<strong>Enkutatash</strong>, 1 Meskerem) falls on <strong>September 11</strong> (or September 12 before a Gregorian leap year). From September 11 through December 31, Ethiopia is <strong>7 years behind</strong> (2026 vs. 2019). Tonight at midnight, when the Gregorian calendar flips to <strong>January 1, 2027</strong>, the Ethiopian calendar simply steps from <strong>Tahsas 22 to Tahsas 23, 2019 E.C.</strong>—widening the gap to <strong>8 years</strong> until next September.
+      </p>
+
+      <h3>3. Thirteen Months &amp; Unbroken Continuity</h3>
+      <p>
+        An Ethiopian year has <strong>12 months of 30 days</strong> (Meskerem through Nehase) plus a 13th intercalary month, <strong>Pagume</strong>, which holds <strong>5 days</strong>—or <strong>6 days</strong> every fourth year (the Year of Luke) without the Gregorian century-skip rule. Because Ethiopia was never colonized, it never replaced this Alexandrian solar system with the Gregorian reform, keeping 2019 alive in both civil and religious life.
+      </p>
+    </section>
 
     <h2>Local Benchmark (5 runs, median)</h2>
     <table>
