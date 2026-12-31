@@ -634,6 +634,54 @@
       user-select: none;
     }
 
+    .share-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .share-btn {
+      background: transparent;
+      border: 1px solid var(--red);
+      color: var(--red);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 9px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 150ms ease, color 150ms ease, transform 150ms ease;
+    }
+
+    .share-btn:hover {
+      background: rgba(184, 59, 40, 0.14);
+      transform: translateY(-1px);
+    }
+
+    .share-btn-primary {
+      background: var(--red);
+      color: var(--ink);
+    }
+
+    .share-btn-primary:hover {
+      background: #cc4430;
+      border-color: #cc4430;
+      color: var(--ink);
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 22px;
+    }
   </style>
 </head>
 <body>
@@ -724,7 +772,7 @@
       </p>
       <div class="share-bar">
         <a
-          class="share-btn"
+          class="share-btn share-btn-primary"
           id="share-page-tg"
           href="https://t.me/share/url?url=https%3A%2F%2Fhabesha-2019.pages.dev&text=Tomorrow%20is%202027%2C%20still%20in%202019%20E.C.%20%E2%80%94%202026%20Ethiopian%20Tech%20Community%20Recap%20(125%20channels)"
           target="_blank"
