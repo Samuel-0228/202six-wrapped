@@ -273,24 +273,24 @@ pub fn render_site_html(today: EthiopianDate) -> str {
     </section>
 
     <section class="stories">
-      <h2>2026 Community Recap · 45+ Channels</h2>
+      <h2>2026 Community Recap · 125 Channels · 3,869 Posts</h2>
 
       <h3>Events &amp; Milestones</h3>
       <ul class="story-list">
         <li><strong>ALX Hackathon (100,000 ETB Win):</strong> Team As-Sunah (<strong>@birhan_nega</strong>, <strong>@sifendev</strong>, <strong>@salimsirajofficial</strong>) won an ALX Hackathon.</li>
-        <li><strong>GDG Addis &amp; AASTU:</strong> Year-end DevFest &amp; Dec 26 Addis meetup (<strong>@GDGAddis</strong>), plus AI/ML &amp; learning tracks at AASTU (<strong>@DSCAASTU</strong>).</li>
+        <li><strong>GDG Addis, CSEC ASTU &amp; AASTU:</strong> Year-end DevFest &amp; Dec 26 Addis meetup (<strong>@GDGAddis</strong>), <strong>@CSEC_ASTU</strong>, and AI/ML learning tracks at AASTU (<strong>@DSCAASTU</strong>).</li>
+        <li><strong>The Art of Shipping &amp; Abrhot All-Nighter:</strong> Live builder podcasts (<strong>@miheretabtrysstuff</strong>) and the Dec 31 Abrhot Library all-nighter (<strong>@selfmadecoder</strong>, <strong>@Natyiu0</strong>, <strong>@Fuadbuild</strong>).</li>
         <li><strong>Telegram Creative Awards 2026:</strong> 1,500+ community nominations; <strong>@Day_Dreamers1</strong> won Funniest Creator, with <strong>@shegocodes</strong> &amp; <strong>@eyuelzerostuff</strong> in the Top 10.</li>
-        <li><strong>Dec 31 Abrhot All-Nighter:</strong> Builders (<strong>@selfmadecoder</strong>, <strong>@Natyiu0</strong>, <strong>@Fuadbuild</strong>) closing out 2026 coding together at Abrhot Library.</li>
       </ul>
 
       <h3>Projects Built &amp; Shipped</h3>
       <ul class="story-list">
         <li><strong>ARADAW (aradaw.et):</strong> Open-world Addis Ababa game crossing <strong>2,600+ downloads</strong> by Dec 31 (<strong>@selfmadecoder</strong>, <strong>@kiduschronicless</strong>).</li>
         <li><strong>Hohe (Open Beta):</strong> Amharic AI voice, chat, speech-to-text, and translation app on Android (<strong>@Luna_moonmam</strong>).</li>
+        <li><strong>AletCloud (Addis Ababa):</strong> Self-service Ethiopian cloud infrastructure—VPS &amp; Git-Push app hosting hosted inside Addis (<strong>@aletcloud_official</strong>).</li>
         <li><strong>ScholarXIV &amp; Learn:</strong> Paper + AI lab-blog hub and <strong>80 free interactive lessons</strong> across 7 topics (<strong>@scholarxiv</strong>, <strong>@Dagmawi_Babi</strong>).</li>
-        <li><strong>Livery Build:</strong> URL-to-Next.js project &amp; GitHub exporter (<strong>@birhan_nega</strong>, <strong>@Fuadbuild</strong>).</li>
-        <li><strong>Kewti v1.0 &amp; Logos:</strong> Open-source Ethiopian calendar UI &amp; local bank/org logos (<strong>@kewticomponents</strong>).</li>
-        <li><strong>Odit, Links.et, Cubby, Manew?, Drive Quiet &amp; more:</strong> Weekly shipping by <strong>@Robi_makes_stuff</strong>, <strong>@KeO_coder</strong>, <strong>@BethorabyBeth</strong>, <strong>@sambeecoding</strong>, <strong>@shegocodes</strong>, <strong>@nahomssandbox</strong>, <strong>@eyudevs</strong>, and <strong>@XcodeAndChill</strong>.</li>
+        <li><strong>Roha Amharic Font &amp; Kewti v1.0:</strong> New Ethiopic typography (<strong>@ethelglyphs</strong>, <strong>@abyas20</strong>) and open-source Ethiopian calendar UI &amp; bank logos (<strong>@kewticomponents</strong>).</li>
+        <li><strong>Livery Build, Odit, Cubby, Manew?, Drive Quiet &amp; more:</strong> Shipped by <strong>@birhan_nega</strong>, <strong>@Fuadbuild</strong>, <strong>@Robi_makes_stuff</strong>, <strong>@KeO_coder</strong>, <strong>@BethorabyBeth</strong>, <strong>@sambeecoding</strong>, <strong>@shegocodes</strong>, <strong>@nahomssandbox</strong>, <strong>@eyudevs</strong>, <strong>@chapidevtalks</strong>, <strong>@kinfishfarms</strong>, and <strong>@XcodeAndChill</strong>.</li>
       </ul>
 
       <h3>Stories From the Year</h3>
