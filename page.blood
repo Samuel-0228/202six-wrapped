@@ -479,57 +479,68 @@ pub fn render_site_html(today: EthiopianDate) -> str {
     }
 
     .recap-shipped {
-      list-style: none;
-      margin-top: 8px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+      list-style: disc;
+      margin: 6px 0 0 18px;
+      padding: 0;
     }
 
     .recap-shipped li {
-      padding: 10px 14px;
-      border: 1px solid var(--rule);
-      border-left: 3px solid var(--red);
-      border-radius: 6px;
-      font-size: 0.95rem;
-      font-weight: 400;
+      padding: 3px 0;
+      border: none;
+      font-size: 1rem;
+      font-weight: 300;
       color: var(--ink);
-      line-height: 1.5;
+      line-height: 1.75;
     }
 
     .recap-joke-box {
-      padding: 12px 14px;
-      border: 1px solid var(--rule);
-      border-left: 3px solid var(--gold);
-      border-radius: 6px;
-      font-size: 0.96rem;
-      font-weight: 400;
+      padding: 0;
+      border: none;
+      font-size: 1rem;
+      font-weight: 300;
       color: var(--ink);
-      line-height: 1.55;
+      line-height: 1.75;
     }
 
     .recap-meta-list {
-      list-style: none;
-      margin-top: 6px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
+      list-style: disc;
+      margin: 6px 0 0 18px;
+      padding: 0;
     }
 
     .recap-meta-list li {
-      padding: 8px 12px;
-      border: 1px solid var(--rule);
-      border-radius: 6px;
-      font-size: 0.93rem;
-      font-weight: 400;
+      padding: 3px 0;
+      border: none;
+      font-size: 1rem;
+      font-weight: 300;
       color: var(--ink);
-      line-height: 1.5;
+      line-height: 1.75;
     }
 
     .recap-meta-empty {
-      font-size: 0.92rem;
+      font-size: 0.96rem;
       font-weight: 300;
       color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .recap-text {
+      font-size: 1.02rem;
+      font-weight: 300;
+      color: var(--ink);
+      line-height: 1.8;
+    }
+
+    .recap-text p {
+      color: var(--ink);
+      font-size: 1.02rem;
+      font-weight: 300;
+      line-height: 1.8;
+      margin-bottom: 14px;
+    }
+
+    .recap-text p:last-child {
+      margin-bottom: 0;
     }
 
     .dir-shipped {
@@ -1119,7 +1130,7 @@ pub fn render_site_html(today: EthiopianDate) -> str {
         achEl.style.display = achEl.textContent ? "block" : "none";
         if (bullets.length) {
           shippedLabel.style.display = "block";
-          shippedEl.style.display = "flex";
+          shippedEl.style.display = "block";
           shippedEl.innerHTML = bullets.map(function (item) { return "<li>" + esc(item) + "</li>"; }).join("");
         } else {
           shippedLabel.style.display = "none";
