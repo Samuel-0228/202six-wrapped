@@ -1140,19 +1140,51 @@ pub fn render_site_html(today: EthiopianDate) -> str {
           shippedEl.innerHTML = "";
         }
         var persEl = document.getElementById("recap-personality");
-        if (persEl) persEl.textContent = c.ps || "";
-        document.getElementById("recap-joke").textContent = c.jk || "Kept it strictly on-topic — no running joke logged.";
+        var persLabel = document.getElementById("recap-personality-label");
+        if (persEl) {
+          if (c.ps) {
+            if (persLabel) persLabel.style.display = "block";
+            persEl.style.display = "block";
+            persEl.textContent = c.ps;
+          } else {
+            if (persLabel) persLabel.style.display = "none";
+            persEl.style.display = "none";
+            persEl.textContent = "";
+          }
+        }
+        var jokeEl = document.getElementById("recap-joke");
+        var jokeLabel = document.getElementById("recap-joke-label");
+        var jokeText = (c.jk && c.jk !== "Kept it strictly on-topic — no running joke logged.") ? c.jk : "";
+        if (jokeText) {
+          jokeLabel.style.display = "block";
+          jokeEl.style.display = "block";
+          jokeEl.textContent = jokeText;
+        } else {
+          jokeLabel.style.display = "none";
+          jokeEl.style.display = "none";
+          jokeEl.textContent = "";
+        }
         var wonEl = document.getElementById("recap-won");
+        var wonLabel = document.getElementById("recap-won-label");
         if (c.wn && c.wn.length) {
+          wonLabel.style.display = "block";
+          wonEl.style.display = "block";
           wonEl.innerHTML = '<ul class="recap-meta-list">' + c.wn.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>";
         } else {
-          wonEl.innerHTML = '<div class="recap-meta-empty">No hackathon or competition wins recorded in 2026.</div>';
+          wonLabel.style.display = "none";
+          wonEl.style.display = "none";
+          wonEl.innerHTML = "";
         }
         var fundedEl = document.getElementById("recap-funded");
+        var fundedLabel = document.getElementById("recap-funded-label");
         if (c.fn && c.fn.length) {
+          fundedLabel.style.display = "block";
+          fundedEl.style.display = "block";
           fundedEl.innerHTML = '<ul class="recap-meta-list">' + c.fn.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>";
         } else {
-          fundedEl.innerHTML = '<div class="recap-meta-empty">Bootstrapped / self-funded (no external funding recorded in 2026).</div>';
+          fundedLabel.style.display = "none";
+          fundedEl.style.display = "none";
+          fundedEl.innerHTML = "";
         }
         var storyEl = document.getElementById("recap-story");
         var storyLabel = document.getElementById("recap-story-label");
