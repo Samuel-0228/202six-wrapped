@@ -12,6 +12,16 @@ pub fn render_site_html(today: EthiopianDate) -> str {
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Still in 2019 · 2026 Channel Recap</title>
+  <meta name="description" content="2026 Ethiopian Telegram builder community recap across 333 channels and 27,023 posts — searchable profiles, key stories, and highlights while Ethiopia is still in 2019 E.C." />
+  <meta name="theme-color" content="#0E0C0A" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Still in 2019 · Community Recap" />
+  <meta property="og:title" content="Still in 2019 tho, but here is your channel recap." />
+  <meta property="og:description" content="2026 Ethiopian Telegram builder community recap across 333 channels and 27,023 posts — searchable creator profiles, launches, and key stories." />
+  <meta property="og:url" content="https://habesha-2019.pages.dev/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Still in 2019 tho, but here is your channel recap." />
+  <meta name="twitter:description" content="2026 Ethiopian Telegram builder community recap across 333 channels and 27,023 posts — searchable creator profiles, launches, and key stories." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;600&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet" />
@@ -522,6 +532,19 @@ pub fn render_site_html(today: EthiopianDate) -> str {
       font-weight: 300;
       color: var(--muted);
       line-height: 1.7;
+    }
+
+    .inline-link {
+      color: var(--gold);
+      text-decoration: underline;
+      text-decoration-color: rgba(217, 68, 50, 0.45);
+      text-underline-offset: 2px;
+      word-break: break-word;
+    }
+
+    .inline-link:hover {
+      color: var(--ink);
+      text-decoration-color: var(--gold);
     }
 
     .recap-text {
@@ -1070,6 +1093,38 @@ pub fn render_site_html(today: EthiopianDate) -> str {
           .replace(/"/g, "&quot;");
       }
 
+      var HANDLE_INDEX = {};
+      for (var hi = 0; hi < CHANNELS.length; hi++) {
+        HANDLE_INDEX[CHANNELS[hi].h.toLowerCase()] = hi;
+      }
+
+      function linkify(s) {
+        var out = esc(s);
+        var tokens = [];
+        function hold(html) {
+          var id = tokens.length;
+          tokens.push(html);
+          return "\\u0000L" + id + "\\u0000";
+        }
+        out = out.replace(/https?:[/][/][^\\s<>"')]+/g, function (m) {
+          var trail = "";
+          var clean = m.replace(/[.,;:!?]+$/, function (t) { trail = t; return ""; });
+          return hold('<a class="inline-link" href="' + clean + '" target="_blank" rel="noopener noreferrer">' + clean + "</a>") + trail;
+        });
+        out = out.replace(/(^|[\\s(])((?:github\\.com[/][A-Za-z0-9_.-]+[/][A-Za-z0-9_.-]+)|(?:[a-z0-9-]+(?:\\.[a-z0-9-]+)*\\.(?:et|dev|io|app|tech|ai|com|org|net|work|world|space|vercel\\.app|netlify\\.app|pages\\.dev|github\\.io)(?:[/][^\\s<>"'),.;:!?]*)?))/gi, function (m, pre, dom) {
+          return pre + hold('<a class="inline-link" href="https://' + dom + '" target="_blank" rel="noopener noreferrer">' + dom + "</a>");
+        });
+        out = out.replace(/(^|[\\s(])@([A-Za-z0-9_]{4,})/g, function (m, pre, h) {
+          var hl = h.toLowerCase();
+          if (Object.prototype.hasOwnProperty.call(HANDLE_INDEX, hl)) {
+            var idx = HANDLE_INDEX[hl];
+            return pre + hold('<a class="inline-link" href="?c=' + encodeURIComponent(CHANNELS[idx].h) + '" data-handle-idx="' + idx + '">@' + h + "</a>");
+          }
+          return pre + hold('<a class="inline-link" href="https://t.me/' + h + '" target="_blank" rel="noopener noreferrer">@' + h + "</a>");
+        });
+        return out.replace(/\\u0000L(\\d+)\\u0000/g, function (m, i) { return tokens[Number(i)]; });
+      }
+
       function classify(c) {
         var text = (c.h + " " + c.n + " " + c.w + " " + c.g + " " + (c.p || []).join(" ")).toLowerCase();
         if (/font|glyph|design|typography|3d|figma|ui[/]ux|cake/.test(text)) return "design";
@@ -1123,17 +1178,18 @@ pub fn render_site_html(today: EthiopianDate) -> str {
         if (themesEl) {
           themesEl.innerHTML = (c.t || []).map(function (tag) { return "<span class=\"recap-theme-tag\">" + esc(tag) + "</span>"; }).join("");
         }
-        document.getElementById("recap-what").textContent = c.w + (c.b && c.b !== c.w ? " · " + c.b : "");
+        document.getElementById("recap-what").innerHTML = linkify(c.w + (c.b && c.b !== c.w ? " · " + c.b : ""));
         var achEl = document.getElementById("recap-achieved");
         var shippedEl = document.getElementById("recap-shipped");
         var shippedLabel = document.getElementById("recap-shipped-label");
         var bullets = (c.sh && c.sh.length) ? c.sh : (c.d && c.d.length ? c.d : []);
-        achEl.textContent = (c.g && (!bullets.length || c.g !== bullets[0])) ? c.g : "";
-        achEl.style.display = achEl.textContent ? "block" : "none";
+        var achText = (c.g && (!bullets.length || c.g !== bullets[0])) ? c.g : "";
+        achEl.innerHTML = achText ? linkify(achText) : "";
+        achEl.style.display = achText ? "block" : "none";
         if (bullets.length) {
           shippedLabel.style.display = "block";
           shippedEl.style.display = "block";
-          shippedEl.innerHTML = bullets.map(function (item) { return "<li>" + esc(item) + "</li>"; }).join("");
+          shippedEl.innerHTML = bullets.map(function (item) { return "<li>" + linkify(item) + "</li>"; }).join("");
         } else {
           shippedLabel.style.display = "none";
           shippedEl.style.display = "none";
@@ -1169,7 +1225,7 @@ pub fn render_site_html(today: EthiopianDate) -> str {
         if (c.wn && c.wn.length) {
           wonLabel.style.display = "block";
           wonEl.style.display = "block";
-          wonEl.innerHTML = '<ul class="recap-meta-list">' + c.wn.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>";
+          wonEl.innerHTML = '<ul class="recap-meta-list">' + c.wn.map(function (t) { return "<li>" + linkify(t) + "</li>"; }).join("") + "</ul>";
         } else {
           wonLabel.style.display = "none";
           wonEl.style.display = "none";
@@ -1180,7 +1236,7 @@ pub fn render_site_html(today: EthiopianDate) -> str {
         if (c.fn && c.fn.length) {
           fundedLabel.style.display = "block";
           fundedEl.style.display = "block";
-          fundedEl.innerHTML = '<ul class="recap-meta-list">' + c.fn.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>";
+          fundedEl.innerHTML = '<ul class="recap-meta-list">' + c.fn.map(function (t) { return "<li>" + linkify(t) + "</li>"; }).join("") + "</ul>";
         } else {
           fundedLabel.style.display = "none";
           fundedEl.style.display = "none";
@@ -1192,7 +1248,7 @@ pub fn render_site_html(today: EthiopianDate) -> str {
         if (paras.length) {
           storyLabel.style.display = "block";
           storyEl.style.display = "block";
-          storyEl.innerHTML = paras.map(function (para) { return "<p>" + esc(para) + "</p>"; }).join("");
+          storyEl.innerHTML = paras.map(function (para) { return "<p>" + linkify(para) + "</p>"; }).join("");
         } else {
           storyLabel.style.display = "none";
           storyEl.style.display = "none";
@@ -1203,7 +1259,7 @@ pub fn render_site_html(today: EthiopianDate) -> str {
         var recentPosts = c.q && c.q.length ? c.q : [];
         if (recentPosts.length) {
           postsLabel.style.display = "block";
-          postsEl.innerHTML = recentPosts.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("");
+          postsEl.innerHTML = recentPosts.map(function (t) { return "<li>" + linkify(t) + "</li>"; }).join("");
         } else {
           postsLabel.style.display = "none";
           postsEl.innerHTML = "";
@@ -1222,6 +1278,16 @@ pub fn render_site_html(today: EthiopianDate) -> str {
         recapPage.style.display = "none";
         homeView.style.display = "block";
         document.title = "Still in 2019 · 2026 Channel Recap";
+      }
+
+      if (recapPage) {
+        recapPage.addEventListener("click", function (e) {
+          var a = e.target.closest("a.inline-link[data-handle-idx]");
+          if (a && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+            e.preventDefault();
+            showRecap(Number(a.getAttribute("data-handle-idx")), true);
+          }
+        });
       }
 
       if (recapBack) {
