@@ -134,6 +134,47 @@ pub fn render_site_html(today: EthiopianDate) -> str {
       font-weight: 600;
     }
 
+    .stories {
+      margin-bottom: 48px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .story-list {
+      list-style: none;
+      margin: 12px 0 24px;
+    }
+
+    .story-list li {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--rule);
+      font-size: 0.96rem;
+      font-weight: 300;
+      color: var(--muted);
+    }
+
+    .story-list li strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    blockquote {
+      border-left: 2px solid var(--gold);
+      padding-left: 16px;
+      margin: 18px 0;
+      font-size: 0.96rem;
+      font-weight: 300;
+      color: var(--ink);
+    }
+
+    blockquote cite {
+      display: block;
+      margin-top: 4px;
+      font-style: normal;
+      font-size: 0.85rem;
+      color: var(--gold);
+    }
+
     table {
       width: 100%;
       border-collapse: collapse;
@@ -206,6 +247,57 @@ pub fn render_site_html(today: EthiopianDate) -> str {
       <h3>3. Thirteen Months &amp; Unbroken Continuity</h3>
       <p>
         An Ethiopian year has <strong>12 months of 30 days</strong> (Meskerem through Nehase) plus a 13th intercalary month, <strong>Pagume</strong>, which holds <strong>5 days</strong>—or <strong>6 days</strong> every fourth year (the Year of Luke) without the Gregorian century-skip rule. Because Ethiopia was never colonized, it never replaced this Alexandrian solar system with the Gregorian reform, keeping 2019 alive in both civil and religious life.
+      </p>
+    </section>
+
+    <section class="stories">
+      <h2>2026 Community Recap · 45+ Channels</h2>
+
+      <h3>Events &amp; Milestones</h3>
+      <ul class="story-list">
+        <li><strong>ALX Hackathon (100,000 ETB Win):</strong> Team As-Sunah (<strong>@birhan_nega</strong>, <strong>@sifendev</strong>, <strong>@salimsirajofficial</strong>) won an ALX Hackathon.</li>
+        <li><strong>GDG Addis &amp; AASTU:</strong> Year-end DevFest &amp; Dec 26 Addis meetup (<strong>@GDGAddis</strong>), plus AI/ML &amp; learning tracks at AASTU (<strong>@DSCAASTU</strong>).</li>
+        <li><strong>Telegram Creative Awards 2026:</strong> 1,500+ community nominations; <strong>@Day_Dreamers1</strong> won Funniest Creator, with <strong>@shegocodes</strong> &amp; <strong>@eyuelzerostuff</strong> in the Top 10.</li>
+        <li><strong>Dec 31 Abrhot All-Nighter:</strong> Builders (<strong>@selfmadecoder</strong>, <strong>@Natyiu0</strong>, <strong>@Fuadbuild</strong>) closing out 2026 coding together at Abrhot Library.</li>
+      </ul>
+
+      <h3>Projects Built &amp; Shipped</h3>
+      <ul class="story-list">
+        <li><strong>ARADAW (aradaw.et):</strong> Open-world Addis Ababa game crossing <strong>2,600+ downloads</strong> by Dec 31 (<strong>@selfmadecoder</strong>, <strong>@kiduschronicless</strong>).</li>
+        <li><strong>Hohe (Open Beta):</strong> Amharic AI voice, chat, speech-to-text, and translation app on Android (<strong>@Luna_moonmam</strong>).</li>
+        <li><strong>ScholarXIV &amp; Learn:</strong> Paper + AI lab-blog hub and <strong>80 free interactive lessons</strong> across 7 topics (<strong>@scholarxiv</strong>, <strong>@Dagmawi_Babi</strong>).</li>
+        <li><strong>Livery Build:</strong> URL-to-Next.js project &amp; GitHub exporter (<strong>@birhan_nega</strong>, <strong>@Fuadbuild</strong>).</li>
+        <li><strong>Kewti v1.0 &amp; Logos:</strong> Open-source Ethiopian calendar UI &amp; local bank/org logos (<strong>@kewticomponents</strong>).</li>
+        <li><strong>Odit, Links.et, Cubby, Manew?, Drive Quiet &amp; more:</strong> Weekly shipping by <strong>@Robi_makes_stuff</strong>, <strong>@KeO_coder</strong>, <strong>@BethorabyBeth</strong>, <strong>@sambeecoding</strong>, <strong>@shegocodes</strong>, <strong>@nahomssandbox</strong>, <strong>@eyudevs</strong>, and <strong>@XcodeAndChill</strong>.</li>
+      </ul>
+
+      <h3>Stories From the Year</h3>
+      <blockquote>
+        "Every day, I find another reason to be grateful for the people who once doubted me. The people who underestimated me when I was a little girl."
+        <cite>— @Luna_moonmam (on shipping Hohe in open beta)</cite>
+      </blockquote>
+      <blockquote>
+        "2026 was a year I have no single way to describe. I've been both disappointed and surprised. I've been both broke and had the most money I've ever gotten. I'm grateful."
+        <cite>— @eyuelzerostuff</cite>
+      </blockquote>
+      <blockquote>
+        "I took 1 year off when I was 3rd year at uni... now I work full-time as a full-stack dev while trying to finish up my final year and build passion projects like Cubby."
+        <cite>— @KeO_coder</cite>
+      </blockquote>
+      <blockquote>
+        "Devs are now Businessmen, learning how to monetize their projects and market them well. Unless you're a genius, writing code alone won't pay the bills."
+        <cite>— @N4tnael</cite>
+      </blockquote>
+      <blockquote>
+        "Compare your Day 1 to your own last week, not someone else's highlight reel. Start with a 15-minute draft."
+        <cite>— @kiduschronicless</cite>
+      </blockquote>
+      <blockquote>
+        "Some days break you. Others break you even more... You may bend, you may fall, but that's okay. Not every battle is meant to be won."
+        <cite>— @Mike_Endale (shared by @Fuadbuild)</cite>
+      </blockquote>
+      <p>
+        Meanwhile, <strong>@LifeAfterMovingOut</strong> documented the raw side of solo adulting in Addis—power outages before dinner, budgeting, and market runs—while the rest of the community kept shipping into 2027 (still 2019 E.C.).
       </p>
     </section>
 
