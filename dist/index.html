@@ -197,6 +197,28 @@
     @media (prefers-reduced-motion: reduce) {
       .y2019 { animation: none; }
     }
+
+    .wrapped-by {
+      position: fixed;
+      right: 18px;
+      bottom: 16px;
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--muted);
+      text-decoration: none;
+      background: rgba(14, 12, 10, 0.85);
+      padding: 4px 8px;
+      border-radius: 4px;
+      transition: color 150ms ease;
+    }
+
+    .wrapped-by span {
+      color: var(--gold);
+    }
+
+    .wrapped-by:hover {
+      color: var(--ink);
+    }
   </style>
 </head>
 <body>
@@ -343,5 +365,8 @@
       </tbody>
     </table>
   </main>
+  <a class="wrapped-by" href="https://t.me/savvy_society" target="_blank" rel="noopener noreferrer">
+    wrapped by <span>samuel</span>
+  </a>
 </body>
 </html>
