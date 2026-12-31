@@ -578,6 +578,62 @@
       margin-left: 6px;
     }
 
+    .dir-pagination {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--rule);
+    }
+
+    .dir-page-nums {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .page-btn {
+      background: transparent;
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      color: var(--muted);
+      font-family: 'Outfit', sans-serif;
+      font-size: 12px;
+      min-width: 32px;
+      height: 30px;
+      padding: 0 10px;
+      cursor: pointer;
+      font-variant-numeric: tabular-nums;
+      transition: border-color 150ms ease, color 150ms ease;
+    }
+
+    .page-btn:hover:not(:disabled) {
+      border-color: var(--muted);
+      color: var(--ink);
+    }
+
+    .page-btn.active {
+      border-color: var(--gold);
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .page-btn:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    .page-ellipsis {
+      color: var(--muted);
+      font-size: 12px;
+      padding: 0 4px;
+      user-select: none;
+    }
+
   </style>
 </head>
 <body>
@@ -646,7 +702,7 @@
       </div>
       <div class="dir-meta" id="dir-meta"></div>
       <div id="dir-list"></div>
-      <button type="button" class="dir-more" id="dir-more" style="display:none;"></button>
+      <nav class="dir-pagination" id="dir-pagination" aria-label="Channel list pages" style="display:none;"></nav>
     </section>
 
     <section class="explain">
@@ -794,6 +850,9 @@
       var input = document.getElementById("ch-search");
       var list = document.getElementById("dir-list");
       var meta = document.getElementById("dir-meta");
+      var pagination = document.getElementById("dir-pagination");
+      var PAGE_SIZE = 10;
+      var currentPage = 1;
       var pills = document.getElementById("filter-pills");
       var activeTopic = "all";
       var currentHandle = "";
@@ -930,8 +989,12 @@
           }
         }
 
-        meta.textContent = "Showing " + matches.length + " of " + CHANNELS.length + " channels (click any creator for their 2026 recap page)";
         if (matches.length === 0) {
+          meta.textContent = "Showing 0 of " + CHANNELS.length + " channels";
+          if (pagination) {
+            pagination.style.display = "none";
+            pagination.innerHTML = "";
+          }
           list.innerHTML =
             '<div class="dir-empty">No creator recaps matched your search.' +
             '<button type="button" class="dir-reset" id="dir-reset">Reset</button></div>';
@@ -940,6 +1003,7 @@
             resetBtn.addEventListener("click", function () {
               input.value = "";
               activeTopic = "all";
+              currentPage = 1;
               if (pills) {
                 var btns = pills.querySelectorAll(".pill");
                 for (var k = 0; k < btns.length; k++) {
@@ -953,9 +1017,20 @@
           return;
         }
 
+        var totalPages = Math.max(1, Math.ceil(matches.length / PAGE_SIZE));
+        if (currentPage > totalPages) currentPage = totalPages;
+        if (currentPage < 1) currentPage = 1;
+        var startIdx = (currentPage - 1) * PAGE_SIZE;
+        var endIdx = Math.min(startIdx + PAGE_SIZE, matches.length);
+        var pageItems = matches.slice(startIdx, endIdx);
+
+        meta.textContent =
+          "Showing " + (startIdx + 1) + "–" + endIdx + " of " + matches.length +
+          " channels · Page " + currentPage + " of " + totalPages;
+
         var html = "";
-        for (var j = 0; j < matches.length; j++) {
-          var item = matches[j];
+        for (var j = 0; j < pageItems.length; j++) {
+          var item = pageItems[j];
           var c = item.c;
           var initial = esc((c.n || c.h || "?").charAt(0).toUpperCase());
           var avHtml = c.a
@@ -975,6 +1050,54 @@
             '</a>';
         }
         list.innerHTML = html;
+
+        if (pagination) {
+          if (totalPages <= 1) {
+            pagination.style.display = "none";
+            pagination.innerHTML = "";
+          } else {
+            var pages = [];
+            for (var p = 1; p <= totalPages; p++) {
+              if (p === 1 || p === totalPages || Math.abs(p - currentPage) <= 1) {
+                pages.push(p);
+              } else if (pages[pages.length - 1] !== "...") {
+                pages.push("...");
+              }
+            }
+            var numsHtml = '<div class="dir-page-nums">';
+            for (var q = 0; q < pages.length; q++) {
+              var pv = pages[q];
+              if (pv === "...") {
+                numsHtml += '<span class="page-ellipsis">…</span>';
+              } else {
+                numsHtml +=
+                  '<button type="button" class="page-btn' + (pv === currentPage ? " active" : "") + '" data-page="' + pv + '"' +
+                  (pv === currentPage ? ' aria-current="page"' : "") + ">" + pv + "</button>";
+              }
+            }
+            numsHtml += "</div>";
+            pagination.innerHTML =
+              '<button type="button" class="page-btn" data-page="' + (currentPage - 1) + '"' + (currentPage === 1 ? " disabled" : "") + ">Prev</button>" +
+              numsHtml +
+              '<button type="button" class="page-btn" data-page="' + (currentPage + 1) + '"' + (currentPage === totalPages ? " disabled" : "") + ">Next</button>";
+            pagination.style.display = "flex";
+          }
+        }
+      }
+
+      if (pagination) {
+        pagination.addEventListener("click", function (e) {
+          var btn = e.target.closest(".page-btn");
+          if (!btn || btn.disabled) return;
+          var next = Number(btn.getAttribute("data-page"));
+          if (!next || next === currentPage) return;
+          currentPage = next;
+          render();
+          var dirSection = document.getElementById("community-directory");
+          if (dirSection) {
+            dirSection.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
       }
 
       if (pills) {
@@ -982,6 +1105,7 @@
           var btn = e.target.closest(".pill");
           if (!btn) return;
           activeTopic = btn.getAttribute("data-topic") || "all";
+          currentPage = 1;
           var btns = pills.querySelectorAll(".pill");
           for (var i = 0; i < btns.length; i++) {
             btns[i].classList.toggle("active", btns[i] === btn);
@@ -999,6 +1123,7 @@
       });
 
       input.addEventListener("input", function () {
+        currentPage = 1;
         syncParam("q", input.value.trim(), false);
         render();
       });
